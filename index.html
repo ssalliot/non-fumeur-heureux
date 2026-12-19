@@ -59,7 +59,6 @@ body{padding-bottom:78px}html{scroll-padding-top:16px}
 <div class="row"><span>Envie de fumer</span><div class="opts s" data-k="envie"></div><div class="ends"><span>Aucune</span><span>Très forte</span></div></div>
 <div class="row"><span>Souffle</span><div class="opts s" data-k="souffle"></div><div class="ends"><span>Court</span><span>Excellent</span></div></div>
 <div class="row"><span>Humeur</span><div class="opts s" data-k="humeur"></div><div class="ends"><span>Difficile</span><span>Heureux</span></div></div>
-<div class="row"><label for="note">Un mot sur la journée (facultatif)</label><textarea id="note" rows="2" maxlength="600"></textarea></div>
 <button class="go">Enregistrer ma journée</button> <button type="button" id="back" hidden>Revenir à aujourd’hui</button>
 <p id="msg" role="status" style="margin-top:12px"></p></form>
 <aside id="tip"><p id="th"></p><p id="tb"></p><small>Pensée du jour, reformulée d’après les grandes idées de la méthode Allen Carr. Application personnelle, sans lien avec sa marque.</small><button type="button" class="go" data-memo style="margin-top:16px;width:100%">Relire l’essentiel</button></aside></div></div></section>
@@ -83,7 +82,7 @@ h3{font-size:24px;margin:40px 0 4px}
 @media(min-width:1500px){.in{max-width:1320px}#hero .in{max-width:1500px}#hero{min-height:860px}}
 @media(min-width:2000px){body{zoom:1.25}}
 #ch text{paint-order:stroke;stroke:var(--field);stroke-width:5px;stroke-linejoin:round}
-#gl svg rect[fill="#17120f"],#nx svg rect[fill="#17120f"]{stroke:#a8977c}#nx b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}#rng b,#at b{font-family:Anton,Impact,sans-serif;font-weight:400}#nav{--bg:#17120f;--soft:#d8ccba;--hot:#f2c14e;border-color:#17120f!important}.ro #lf2,.ro #lm,.ro #lx button,.ro #f .go,.ro #goal,.ro #gl button,.ro #pf,.ro #pl button,.ro #opt,.ro #gg button[aria-pressed=false]{display:none}.ro #gg button{pointer-events:none}.ro #f :disabled{opacity:1;color:inherit;cursor:default}.ro #f button[aria-pressed=true]{color:light-dark(#fff4e0,#17120f)}.sw{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2.5px solid #fff4e0;color:#fff4e0;background:#a8141f;font-weight:600;text-decoration:none}#won{display:inline-block;margin:6px 0 0;padding:8px 14px;border-radius:0;background:#17120f;color:#fff;font-weight:600}#won:empty{display:none}
+#gl svg rect[fill="#17120f"],#nx svg rect[fill="#17120f"]{stroke:#a8977c}#nx b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}#rng b,#at b{font-family:Anton,Impact,sans-serif;font-weight:400}#nav{--bg:#17120f;--soft:#d8ccba;--hot:#f2c14e;border-color:#17120f!important}.ro #f .go,.ro #goal,.ro #gl button,.ro #pf,.ro #pl button,.ro #opt,.ro #gg button[aria-pressed=false]{display:none}.ro #gg button{pointer-events:none}.ro #f :disabled{opacity:1;color:inherit;cursor:default}.ro #f button[aria-pressed=true]{color:light-dark(#fff4e0,#17120f)}.sw{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2.5px solid #fff4e0;color:#fff4e0;background:#a8141f;font-weight:600;text-decoration:none}#won{display:inline-block;margin:6px 0 0;padding:8px 14px;border-radius:0;background:#17120f;color:#fff;font-weight:600}#won:empty{display:none}
 </style>
 <section class="band alt"><div class="in"><h2>La tournée des économies</h2><p id="rate"></p><div id="rng"></div>
 <svg id="ch" role="img" aria-label="Courbe de mes économies dans le temps, avec mes objectifs d’achat"></svg>
@@ -153,15 +152,11 @@ h3{font-size:24px;margin:40px 0 4px}
 :root[data-theme=dark] .cols i:not(.h){background:#f2c14e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cols i:not(.h){background:#f2c14e}}
 </style>
 <section class="band alt"><div class="in" id="jr"><div><h2>Mon journal</h2><p>Touche un jour pour le remplir ou le corriger. Case pleine : pas fumé. Case rouge : craqué.</p><div id="cal"></div><p id="miss"></p></div>
-<div><h2>Mes 14 derniers jours</h2><div id="trend"></div></div></div><div class="in"><h2 style="margin-top:44px">Mon historique</h2><p>Les paliers franchis, les étapes du corps, les prix, les craquages et tes mots, jour après jour.</p><ul id="hy"></ul><button type="button" id="hb"></button></div></section>
+<div><h2>Mes 14 derniers jours</h2><div id="trend"></div></div></div><div class="in"><h2 style="margin-top:44px">Mon historique</h2><p>Les paliers franchis, les étapes du corps, les prix, les craquages et tes gains ressentis, jour après jour.</p><ul id="hy"></ul><button type="button" id="hb"></button></div></section>
 <style>
 .bk{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:2.5px solid var(--line);background:var(--card);text-decoration:none}
-#lf2{display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:860px}#lf2 div{flex:1 1 300px}#lf2 label{margin-bottom:7px}
-#lx{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 48px}#lx li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-top:2.5px solid var(--line)}#lx span{font-size:23px;line-height:1.25;font-weight:600;overflow-wrap:anywhere;white-space:pre-line}#lx button{flex:none;font-size:17px;padding:6px 12px}
 </style>
-<section class="band" id="laisse" hidden><div class="in"><h2>Ce que j’ai laissé derrière moi</h2><p id="li">Note ce qui te pesait quand tu fumais, au passé, puisque c’est fini. Relis-le quand le doute revient. Cette liste est copiée chaque matin sur la page publique.</p>
-<form id="lf2"><div><label for="av">Avant…</label><textarea id="av" rows="2" maxlength="400" placeholder="Je sortais en plein froid entre deux morceaux" required></textarea></div><button class="go">Ajouter</button></form><p id="lm" role="status" style="margin-top:12px"></p><ul id="lx"></ul></div></section>
-<section class="band alt"><div class="in"><h2>Un moment difficile ?</h2><p>Une envie passe, que tu fumes ou non. Change de pièce, respire lentement, joue un morceau, et laisse-la retomber. Si c’est dur, les tabacologues de Tabac info service répondent au <a href="tel:3989">39 89</a>, et les substituts nicotiniques sont une aide reconnue, même si la méthode Allen Carr s’en passe.</p><p class="soft" id="priv">Tes réponses sont enregistrées à part de la page et réservées au propriétaire de l’application.</p><button type="button" class="go" data-memo>Relire l’essentiel</button> <a class="bk" data-livre target="_blank" rel="noopener" hidden>Ouvrir mon livre</a> <a class="bk" data-sw hidden></a> <button id="opt">Modifier mes réglages</button></div></section></div>
+<section class="band"><div class="in"><h2>Un moment difficile ?</h2><p>Une envie passe, que tu fumes ou non. Change de pièce, respire lentement, joue un morceau, et laisse-la retomber. Si c’est dur, les tabacologues de Tabac info service répondent au <a href="tel:3989">39 89</a>, et les substituts nicotiniques sont une aide reconnue, même si la méthode Allen Carr s’en passe.</p><p class="soft" id="priv">Tes réponses s’enregistrent ici, puis sont copiées chaque matin sur la page publique.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="go" data-memo>Relire l’essentiel</button> <a class="bk" data-livre target="_blank" rel="noopener" hidden>Ouvrir mon livre</a> <a class="bk" data-sw hidden></a> <button id="opt">Modifier mes réglages</button></div></div></section></div>
 </main>
 <style>
 #memo{width:min(760px,calc(100vw - 24px));max-height:88vh;padding:0;border:3px solid var(--line);background:var(--bg);color:var(--ink)}#memo::backdrop{background:#000b}
@@ -193,7 +188,7 @@ let db=null,S=null,D={},day=null,draft={},touched=false,shown='',restore=null;
 document.querySelectorAll('.opts.s').forEach(o=>o.innerHTML=[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-label="${v} sur 5">${v}</button>`).join(''));
 const today=()=>iso(new Date()),cur=()=>day||today();
 function paintForm(){document.querySelectorAll('.opts').forEach(o=>{const v=draft[o.dataset.k];o.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(o.dataset.k==='smoked'?v!=null&&(+b.dataset.v?v>0:v===0):v===+b.dataset.v)))});$('howrow').hidden=!(draft.smoked>0)}
-function loadForm(){const e=D[cur()]||{};draft={smoked:e.smoked,envie:e.envie,souffle:e.souffle,humeur:e.humeur};$('how').value=e.smoked>0?e.smoked:1;$('note').value=e.note||'';touched=false;paintForm()}
+function loadForm(){const e=D[cur()]||{};draft={smoked:e.smoked,envie:e.envie,souffle:e.souffle,humeur:e.humeur};$('how').value=e.smoked>0?e.smoked:1;touched=false;paintForm()}
 function render(){
  if(!S)return;const t=today();if(shown&&shown!==t&&!day&&!touched)loadForm();shown=t;
  const el=Math.max(0,gap(S.start,t)),slips=Object.keys(D).filter(k=>k>=S.start&&k<=t&&D[k].smoked>0).sort(),last=slips.at(-1),run=Math.max(0,last?gap(last,t):el),sc=slips.reduce((a,k)=>a+D[k].smoked,0);
@@ -232,7 +227,7 @@ function past(){const t=M.t,E=[[S.start,'J’ai arrêté de fumer','#d3202a',9]]
  steps.filter(s=>s[0]<=M.run).forEach(s=>E.push([add(t,Math.ceil(s[0])-M.run),`Étape du corps, ${s[2]} : ${s[3].toLowerCase()}`,'light-dark(#17120f,#fff4e0)',4]));
  plist().slice(1).filter(x=>x.from<=t).forEach(x=>E.push([x.from,`Le paquet passe à ${eur(x.price,2)}`,'var(--soft)',3]));
  Object.entries(S.felt||{}).forEach(([k,d])=>{const g=G.find(x=>x[0]===k);if(g)E.push([d,`Je le ressens : ${g[1].toLowerCase()}`,'light-dark(#17120f,#fff4e0)',2])});
- Object.keys(D).filter(k=>k>=S.start&&k<=t).forEach(k=>{const e=D[k];if(e.smoked>0)E.push([k,`J’ai craqué : ${pl(e.smoked,'cigarette')}`,'#d3202a',1]);if(e.note)E.push([k,e.note,'var(--soft)',0])});
+ Object.keys(D).filter(k=>k>=S.start&&k<=t).forEach(k=>{const e=D[k];if(e.smoked>0)E.push([k,`J’ai craqué : ${pl(e.smoked,'cigarette')}`,'#d3202a',1]);});
  E.sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:a[3]-b[3]);H=E;const s=all?E:E.slice(0,10);$('hy').innerHTML=s.map(x=>`<li><i style="background:${x[2]}"></i><strong>${dt(x[0]).toLocaleDateString('fr-FR',{day:'numeric',month:'short',...(x[0].slice(0,4)!==t.slice(0,4)?{year:'2-digit'}:{})})}</strong><span>${esc(x[1].replace(/ ([:;!?€])/g,'\u00a0$1'))}</span></li>`).join('');$('hb').hidden=E.length<=10;$('hb').textContent=all?'Réduire':`Tout afficher (${E.length})`}
 let H=[];$('hb').addEventListener('click',()=>{all=!all;past()});
 addEventListener('claude:export',e=>e.detail.setRows('#hy',H.map(x=>({Date:x[0],Événement:x[1]}))));
@@ -288,12 +283,8 @@ $('gl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sav
 $('gg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f={...(S.felt||{})},k=b.dataset.f;if(f[k])delete f[k];else f[k]=today();saveS({...S,felt:f},$('gm'))});
 $('kt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kf=b.dataset.k;future()}});
 document.querySelectorAll('[data-memo]').forEach(b=>b.addEventListener('click',()=>$('memo').showModal()));$('mx').addEventListener('click',()=>$('memo').close());$('memo').addEventListener('click',e=>{if(e.target===$('memo'))$('memo').close()});
-// Liste personnelle (copiée sur la page publique) et lien du livre (jamais copié)
-let LX=[],ask='';
-function prive(){const l=LX.find(x=>x.id==='livre'),u=l&&/^https:\/\/www\.icloud\.com\//.test(l.url||'')?l.url:'';document.querySelectorAll('[data-livre]').forEach(a=>{a.hidden=!u;if(u)a.href=u});document.querySelector('[data-livre-bloc]').hidden=!u;
- const N=LX.filter(x=>x.text).sort((a,b)=>(a.at||'')<(b.at||'')?1:-1);$('lx').innerHTML=N.map(x=>`<li><span>${esc(x.text)}</span><button type="button" data-x="${esc(x.id)}">${ask===x.id?'Confirmer':'Retirer'}</button></li>`).join('')||'<li>Ta liste est vide. Commence par ce qui te vient en premier.</li>'}
-$('lf2').addEventListener('submit',async e=>{e.preventDefault();const text=$('av').value.trim();if(!text)return;try{await db.doc('prive/n'+Date.now().toString(36)).set({text,at:new Date().toISOString()});$('av').value='';$('lm').textContent='C’est noté, et c’est derrière toi.'}catch(r){$('lm').textContent=fail(r)}});
-$('lx').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.x;if(ask!==id){ask=id;prive();return}ask='';try{await db.doc('prive/'+id).delete();$('lm').textContent='Retiré.'}catch(r){$('lm').textContent=fail(r)}prive()});
+// Lien du livre, réservé à la version privée
+function livre(l){const u=l&&/^https:\/\/www\.icloud\.com\//.test(l.url||'')?l.url:'';document.querySelectorAll('[data-livre]').forEach(a=>{a.hidden=!u;if(u)a.href=u});document.querySelector('[data-livre-bloc]').hidden=!u}
 $('un').addEventListener('click',e=>{const b=e.target.closest('button');if(b){un=+b.dataset.u;charts()}});
 const focusBar=(id,i)=>$(id).children[i]?.focus();
 $('h1').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b1=+b.dataset.i;charts();focusBar('h1',b1)}});$('h2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b2=+b.dataset.i;sim();focusBar('h2',b2)}});
@@ -305,26 +296,24 @@ function fillSet(){if(S){$('s1').value=S.start;$('s2').value=S.perDay;$('s3').va
 function fail(e){return 'Pas enregistré. Vérifie ta connexion et réessaie.'+(e&&e.message?' ('+e.message+')':'')}
 async function save(path,data){if(!db)throw Error('base indisponible');await db.doc(path).set(data)}
 document.querySelectorAll('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=o.dataset.k,v=+b.dataset.v;draft[k]=k!=='smoked'&&draft[k]===v?undefined:v;touched=true;paintForm()}));
-['how','note'].forEach(i=>$(i).addEventListener('input',()=>touched=true));
+$('how').addEventListener('input',()=>touched=true);
 $('f').addEventListener('submit',async e=>{e.preventDefault();if(draft.smoked==null){$('msg').textContent='Dis-moi d’abord si tu as fumé ou non.';return}
- const k=cur(),x={smoked:draft.smoked>0?Math.max(1,Math.round(+$('how').value||1)):0};for(const i of['envie','souffle','humeur'])if(draft[i])x[i]=draft[i];const n=$('note').value.trim();if(n)x.note=n;
- $('msg').textContent='Enregistrement…';try{await save('days/'+k,x);D[k]=x;touched=false;render();$('msg').textContent=x.smoked?'Merci pour ton honnêteté. Qu’est-ce qui a déclenché l’envie ? Note-le, et on repart.':'Enregistré. Encore une journée de non-fumeur heureux.'}catch(r){$('msg').textContent=fail(r)}});
+ const k=cur(),x={smoked:draft.smoked>0?Math.max(1,Math.round(+$('how').value||1)):0};for(const i of['envie','souffle','humeur'])if(draft[i])x[i]=draft[i];if(D[k]&&D[k].note)x.note=D[k].note;
+ $('msg').textContent='Enregistrement…';try{await save('days/'+k,x);D[k]=x;touched=false;render();$('msg').textContent=x.smoked?'Merci pour ton honnêteté. Un faux pas n’efface rien. On repart.':'Enregistré. Encore une journée de non-fumeur heureux.'}catch(r){$('msg').textContent=fail(r)}});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.d===today()?null:b.dataset.d;$('msg').textContent='';loadForm();render();location.hash='#jour';tab();setTimeout(()=>$('qt').scrollIntoView({block:'start'}),30)});
 $('back').addEventListener('click',()=>{day=null;$('msg').textContent='';loadForm();render()});
 $('goal').addEventListener('submit',async e=>{e.preventDefault();const name=$('gn').value.trim(),price=+$('gp').value;if(!name||!(price>0))return;if(await saveS({...S,goals:[...(S.goals||[]),{id:Date.now().toString(36),name,price,kind:$('gk').value}]},$('gr')))$('goal').reset()});
 $('opt').addEventListener('click',()=>{fillSet();$('set').hidden=false;$('set').scrollIntoView()});
 $('sf').addEventListener('submit',async e=>{e.preventDefault();if($('s1').value>today()){$('sm').textContent='La date d’arrêt ne peut pas être dans le futur.';return}const x={...(S||{}),start:$('s1').value,perDay:+$('s2').value,packPrice:+$('s3').value,packSize:+$('s4').value};try{await save('settings/main',x);S=x;location.hash='#jour';show();scrollTo(0,0)}catch(r){$('sm').textContent=fail(r)}});
-function bascule(){document.querySelectorAll('[data-sw]').forEach(a=>{a.hidden=false;a.textContent=RO?'Accès privé : remplir mon journal':'Voir la version publique';a.href=RO?'https://claude.ai/artifact/1aQPXKxA2DiwxqktfZU5md':'https://ssalliot.github.io/non-fumeur-heureux/';if(!RO){a.target='_blank';a.rel='noopener'}})}
-function show(){bascule();$('app').hidden=false;$('nav').hidden=false;tab();if(restore){day=restore.day;draft=restore.draft;$('how').value=restore.how;$('note').value=restore.note;touched=true;restore=null;paintForm()}else if(!touched)loadForm();render()}
+function bascule(){document.querySelectorAll('[data-sw]').forEach(a=>{a.hidden=false;a.textContent=RO?'Accès privé':'Voir la version publique';a.href=RO?'https://claude.ai/artifact/1aQPXKxA2DiwxqktfZU5md':'https://ssalliot.github.io/non-fumeur-heureux/';if(!RO){a.target='_blank';a.rel='noopener'}})}
+function show(){bascule();$('app').hidden=false;$('nav').hidden=false;tab();if(restore){day=restore.day;draft=restore.draft;$('how').value=restore.how;touched=true;restore=null;paintForm()}else if(!touched)loadForm();render()}
 // Hors de Claude (GitHub Pages) : copie en lecture seule du suivi privé, lue dans config.json
 let RO=false;
 async function local(){let c;try{const q=await fetch('config.json',{cache:'no-store'});if(!q.ok)return null;c=await q.json()}catch(e){return null}
  RO=true;document.body.classList.add('ro');document.querySelectorAll('#f button,#f input,#f textarea').forEach(e=>e.disabled=true);
  const u=c.updated?new Date(c.updated).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
  $('priv').textContent='Cette page publique est une copie en lecture seule de mon suivi'+(u?', mise à jour le '+u:'')+'.';
- $('li').textContent='Ce qui me pesait quand je fumais, écrit au passé, puisque c’est fini.';
- const N=c.laisse||{},col={days:c.days,prive:N};
- return{collection:k=>({onSnapshot:f=>f({docs:Object.keys(col[k]||{}).map(id=>({id,data:()=>col[k][id]}))})}),doc:()=>({set:async()=>{throw Error('lecture seule')},onSnapshot:f=>f({exists:true,metadata:{},data:()=>c.settings})})}}
+ return{collection:()=>({onSnapshot:f=>f({docs:Object.keys(c.days).map(id=>({id,data:()=>c.days[id]}))})}),doc:()=>({set:async()=>{throw Error('lecture seule')},onSnapshot:f=>f({exists:true,metadata:{},data:()=>c.settings})})}}
 async function start(st){
  if(st&&st.touched)restore=st;
  const tm=setTimeout(()=>{if(!S)$('nl').textContent='Les données tardent à arriver. Vérifie ta connexion et que tu es connecté à Claude.'},10000);
@@ -332,10 +321,10 @@ async function start(st){
  if(!db){clearTimeout(tm);$('nl').textContent='Connecte-toi à Claude pour retrouver ton suivi.';return}
  const err=()=>{clearTimeout(tm);if(!S)$('nl').textContent='Ce suivi est privé ou momentanément inaccessible.'};
  db.collection('days').onSnapshot(s=>{D={};s.docs.forEach(d=>D[d.id]=d.data());if(S){if(!touched)loadForm();render()}},err);
- {$('laisse').hidden=false;if(st&&st.av)$('av').value=st.av||'';prive();db.collection('prive').onSnapshot(s=>{LX=s.docs.map(d=>({...d.data(),id:d.id}));if(RO)$('laisse').hidden=!LX.some(x=>x.text);prive()},()=>{$('laisse').hidden=true})}
+ if(!RO)db.doc('prive/livre').onSnapshot(s=>livre(s.exists?s.data():null),()=>{});
  db.doc('settings/main').onSnapshot(s=>{if(s.exists){clearTimeout(tm);const first=!S;S=s.data();first?show():render()}else if(!(s.metadata&&s.metadata.fromCache)){clearTimeout(tm);$('nl').textContent='Prêt à commencer ?';$('stage').textContent='Renseigne tes chiffres juste en dessous.';$('set').hidden=false}},err);
 }
-const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({touched,day,draft,how:$('how').value,note:$('note').value,av:$('av').value}));
+const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({touched,day,draft,how:$('how').value}));
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
 setInterval(()=>{if(S&&today()!==shown)render()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 }</script></body></html>
