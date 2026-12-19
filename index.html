@@ -40,7 +40,7 @@ h1{font-size:clamp(42px,8vw,84px);line-height:1.04;max-width:6.5em;margin:0 0 18
 <style>
 #nav{position:fixed;z-index:5;inset:auto 0 0;display:flex;background:var(--bg);border-top:2.5px solid var(--line);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
 #nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-size:15px;font-weight:500;color:var(--soft);text-decoration:none;border-radius:0}#nav a[aria-current]{color:var(--hot);font-weight:700}
-body{padding-bottom:78px}html{scroll-padding-top:16px}
+body{padding-bottom:calc(60px + max(8px,env(safe-area-inset-bottom,0px)))}html{scroll-padding-top:16px}
 @media(min-width:760px){#nav{inset:0 0 auto;justify-content:center;gap:6px;border-top:0;border-bottom:2.5px solid #17120f;padding:6px}#nav a{flex:none;flex-direction:row;gap:9px;padding:0 20px;min-height:46px;font-size:16px}body{padding:61px 0 0}html{scroll-padding-top:76px}}
 </style><nav id="nav" aria-label="Sections" hidden><a href="#jour"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>Aujourd’hui</a><a href="#gains"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12M10 20V5M16 20V9M22 20H2"/></svg>Gains</a><a href="#corps"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20C5 15 3 11 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 11 19 15 12 20Z"/></svg>Corps</a><a href="#journal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Journal</a></nav>
 <header id="hero">
@@ -57,7 +57,7 @@ body{padding-bottom:78px}html{scroll-padding-top:16px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}.opts.s button{flex:1;padding:9px 0}.ends{display:flex;justify-content:space-between;font-size:16px;color:var(--soft);margin-top:4px}
 #tip{background:var(--field);border-radius:0;padding:24px;align-self:start}#tip p:first-of-type{font-size:22px;line-height:1.3;font-weight:600}
 </style>
-<section class="band"><div class="in"><h2 id="qt">Et aujourd’hui ?</h2><p class="soft" id="qs"></p>
+<section class="band" id="jq"><div class="in"><h2 id="qt">Et aujourd’hui ?</h2><p class="soft" id="qs"></p>
 <div id="q"><form id="f">
 <div class="row"><span>As-tu fumé ?</span><div class="opts" data-k="smoked"><button type="button" data-v="0">Non, toujours libre</button><button type="button" data-v="1">J’ai craqué</button></div></div>
 <div class="row" id="howrow" hidden><label for="how">Combien de cigarettes ?</label><input id="how" type="number" min="1" max="200" inputmode="numeric" value="1"></div>
@@ -68,6 +68,10 @@ body{padding-bottom:78px}html{scroll-padding-top:16px}
 <p id="msg" role="status" style="margin-top:12px"></p></form>
 <aside id="tip"><p id="th"></p><p id="tb"></p><small>Pensée du jour, reformulée d’après les grandes idées de la méthode Allen Carr. Application personnelle, sans lien avec sa marque.</small><button type="button" class="go" data-memo style="margin-top:16px;width:100%">Relire l’essentiel</button></aside></div></div></section>
 
+<style>
+#conseil{background:#d3202a;color:#fff4e0}#conseil h2{font-size:clamp(34px,6vw,64px);line-height:1.1;max-width:17em;margin:6px 0 12px}#conseil #cb{font-size:clamp(21px,2.6vw,27px)}#conseil button{background:#17120f;color:#fff4e0;border-color:#17120f}#conseil .row2{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}#conseil small{display:block}
+</style>
+<section class="band" id="conseil" hidden><div class="in"><p style="margin:0;font-weight:600;color:#f2c14e">Un conseil au hasard</p><h2 id="ct"></h2><p id="cb"></p><div class="row2"><button type="button" id="cn">Un autre conseil</button><button type="button" data-memo>Relire l’essentiel</button></div><small>Idées d’Allen Carr, reformulées. Application personnelle, sans lien avec sa marque.</small></div></section>
 </div><div data-t="gains"><style>
 .alt{background:var(--field)}
 #rng{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#rng button{flex:1 0 84px;padding:8px 6px;line-height:1.25}#rng b{display:block;font-size:18px;white-space:nowrap}
@@ -156,7 +160,7 @@ h3{font-size:24px;margin:40px 0 4px}
 .tr{margin-bottom:18px}.cols{display:flex;align-items:end;gap:4px;height:64px;border-bottom:2px solid var(--line)}.cols i{flex:1;background:var(--deep);border-radius:0}.cols i.h{background:var(--hot)}
 :root[data-theme=dark] .cols i:not(.h){background:#f2c14e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cols i:not(.h){background:#f2c14e}}
 </style>
-<section class="band alt"><div class="in" id="jr"><div><h2>Mon journal</h2><p>Touche un jour pour le remplir ou le corriger. Case pleine : pas fumé. Case rouge : craqué.</p><div id="cal"></div><p id="miss"></p></div>
+<section class="band alt"><div class="in" id="jr"><div><h2>Mon journal</h2><p id="ci">Touche un jour pour le remplir ou le corriger. Case pleine : pas fumé. Case rouge : craqué.</p><div id="cal"></div><p id="cr" role="status" style="font-weight:600" hidden></p><p id="miss"></p></div>
 <div><h2>Mes 14 derniers jours</h2><div id="trend"></div></div></div><div class="in"><h2 style="margin-top:44px">Mon historique</h2><p>Les paliers franchis, les étapes du corps, les prix, les craquages et tes gains ressentis, jour après jour.</p><ul id="hy"></ul><button type="button" id="hb"></button></div></section>
 <style>
 .bk{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:2.5px solid var(--line);background:var(--card);text-decoration:none}
@@ -290,6 +294,8 @@ $('kt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kf
 document.querySelectorAll('[data-memo]').forEach(b=>b.addEventListener('click',()=>$('memo').showModal()));$('mx').addEventListener('click',()=>$('memo').close());$('memo').addEventListener('click',e=>{if(e.target===$('memo'))$('memo').close()});
 // Lien du livre, réservé à la version privée
 function livre(l){const u=l&&/^https:\/\/www\.icloud\.com\//.test(l.url||'')?l.url:'';document.querySelectorAll('[data-livre]').forEach(a=>{a.hidden=!u;if(u)a.href=u});document.querySelector('[data-livre-bloc]').hidden=!u}
+let ci=-1;function conseil(){const P=[...tips,...[...document.querySelectorAll('#memo dl div')].map(d=>[d.querySelector('dt').textContent,d.querySelector('dd').textContent])];let n;do n=Math.floor(Math.random()*P.length);while(n===ci);ci=n;$('ct').textContent=P[n][0];$('cb').textContent=P[n][1].replace(/ ([:;!?»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}
+$('cn').addEventListener('click',conseil);
 $('un').addEventListener('click',e=>{const b=e.target.closest('button');if(b){un=+b.dataset.u;charts()}});
 const focusBar=(id,i)=>$(id).children[i]?.focus();
 $('h1').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b1=+b.dataset.i;charts();focusBar('h1',b1)}});$('h2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b2=+b.dataset.i;sim();focusBar('h2',b2)}});
@@ -305,7 +311,7 @@ $('how').addEventListener('input',()=>touched=true);
 $('f').addEventListener('submit',async e=>{e.preventDefault();if(draft.smoked==null){$('msg').textContent='Dis-moi d’abord si tu as fumé ou non.';return}
  const k=cur(),x={smoked:draft.smoked>0?Math.max(1,Math.round(+$('how').value||1)):0};for(const i of['envie','souffle','humeur'])if(draft[i])x[i]=draft[i];if(D[k]&&D[k].note)x.note=D[k].note;
  $('msg').textContent='Enregistrement…';try{await save('days/'+k,x);D[k]=x;touched=false;render();$('msg').textContent=x.smoked?'Merci pour ton honnêteté. Un faux pas n’efface rien. On repart.':'Enregistré. Encore une journée de non-fumeur heureux.'}catch(r){$('msg').textContent=fail(r)}});
-$('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.d===today()?null:b.dataset.d;$('msg').textContent='';loadForm();render();location.hash='#jour';tab();setTimeout(()=>$('qt').scrollIntoView({block:'start'}),30)});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(RO){const e=D[b.dataset.d];$('cr').hidden=false;$('cr').textContent='Le '+long(b.dataset.d)+'\u00a0: '+(e?(e.smoked>0?'craqué, '+pl(e.smoked,'cigarette'):'pas fumé')+['envie','souffle','humeur'].filter(k=>e[k]).map(k=>`, ${k} ${e[k]} sur 5`).join(''):'pas encore de réponse')+'.';return}day=b.dataset.d===today()?null:b.dataset.d;$('msg').textContent='';loadForm();render();location.hash='#jour';tab();setTimeout(()=>$('qt').scrollIntoView({block:'start'}),30)});
 $('back').addEventListener('click',()=>{day=null;$('msg').textContent='';loadForm();render()});
 $('goal').addEventListener('submit',async e=>{e.preventDefault();const name=$('gn').value.trim(),price=+$('gp').value;if(!name||!(price>0))return;if(await saveS({...S,goals:[...(S.goals||[]),{id:Date.now().toString(36),name,price,kind:$('gk').value}]},$('gr')))$('goal').reset()});
 $('opt').addEventListener('click',()=>{fillSet();$('set').hidden=false;$('set').scrollIntoView()});
@@ -318,6 +324,7 @@ async function local(){let c;try{const q=await fetch('config.json',{cache:'no-st
  RO=true;document.body.classList.add('ro');document.querySelectorAll('#f button,#f input,#f textarea').forEach(e=>e.disabled=true);
  const u=c.updated?new Date(c.updated).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
  $('priv').textContent='Cette page publique est une copie en lecture seule de mon suivi'+(u?', mise à jour le '+u:'')+'.';
+ $('jq').hidden=true;$('conseil').hidden=false;conseil();$('ci').textContent='Touche un jour pour voir la réponse. Case pleine : pas fumé. Case rouge : craqué.';
  return{collection:()=>({onSnapshot:f=>f({docs:Object.keys(c.days).map(id=>({id,data:()=>c.days[id]}))})}),doc:()=>({set:async()=>{throw Error('lecture seule')},onSnapshot:f=>f({exists:true,metadata:{},data:()=>c.settings})})}}
 async function start(st){
  if(st&&st.touched)restore=st;
