@@ -154,7 +154,14 @@ h3{font-size:24px;margin:40px 0 4px}
 </style>
 <section class="band alt"><div class="in" id="jr"><div><h2>Mon journal</h2><p>Touche un jour pour le remplir ou le corriger. Case pleine : pas fumé. Case rouge : craqué.</p><div id="cal"></div><p id="miss"></p></div>
 <div><h2>Mes 14 derniers jours</h2><div id="trend"></div></div></div><div class="in"><h2 style="margin-top:44px">Mon historique</h2><p>Les paliers franchis, les étapes du corps, les prix, les craquages et tes mots, jour après jour.</p><ul id="hy"></ul><button type="button" id="hb"></button></div></section>
-<section class="band"><div class="in"><h2>Un moment difficile ?</h2><p>Une envie passe, que tu fumes ou non. Change de pièce, respire lentement, joue un morceau, et laisse-la retomber. Si c’est dur, les tabacologues de Tabac info service répondent au <a href="tel:3989">39 89</a>, et les substituts nicotiniques sont une aide reconnue, même si la méthode Allen Carr s’en passe.</p><p class="soft" id="priv">Tes réponses sont enregistrées à part de la page et réservées au propriétaire de l’application.</p><button type="button" class="go" data-memo>Relire l’essentiel</button> <button id="opt">Modifier mes réglages</button></div></section></div>
+<style>
+.bk{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:2.5px solid var(--line);background:var(--card);text-decoration:none}
+#lf2{display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:860px}#lf2 div{flex:1 1 300px}#lf2 label{margin-bottom:7px}
+#lx{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 48px}#lx li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-top:2.5px solid var(--line)}#lx span{font-size:23px;line-height:1.25;font-weight:600;overflow-wrap:anywhere;white-space:pre-line}#lx button{flex:none;font-size:17px;padding:6px 12px}
+</style>
+<section class="band" id="laisse" hidden><div class="in"><h2>Ce que j’ai laissé derrière moi</h2><p>Note ce qui te pesait quand tu fumais, au passé, puisque c’est fini. Relis-le quand le doute revient. Cette liste reste privée : elle n’est pas copiée sur la page publique.</p>
+<form id="lf2"><div><label for="av">Avant…</label><textarea id="av" rows="2" maxlength="400" placeholder="Je sortais en plein froid entre deux morceaux" required></textarea></div><button class="go">Ajouter</button></form><p id="lm" role="status" style="margin-top:12px"></p><ul id="lx"></ul></div></section>
+<section class="band alt"><div class="in"><h2>Un moment difficile ?</h2><p>Une envie passe, que tu fumes ou non. Change de pièce, respire lentement, joue un morceau, et laisse-la retomber. Si c’est dur, les tabacologues de Tabac info service répondent au <a href="tel:3989">39 89</a>, et les substituts nicotiniques sont une aide reconnue, même si la méthode Allen Carr s’en passe.</p><p class="soft" id="priv">Tes réponses sont enregistrées à part de la page et réservées au propriétaire de l’application.</p><button type="button" class="go" data-memo>Relire l’essentiel</button> <a class="bk" data-livre target="_blank" rel="noopener" hidden>Ouvrir mon livre</a> <button id="opt">Modifier mes réglages</button></div></section></div>
 </main>
 <style>
 #memo{width:min(760px,calc(100vw - 24px));max-height:88vh;padding:0;border:3px solid var(--line);background:var(--bg);color:var(--ink)}#memo::backdrop{background:#000b}
@@ -168,7 +175,7 @@ h3{font-size:24px;margin:40px 0 4px}
 <div><dt>Sale journée</dt><dd>Les non-fumeurs en ont aussi. Une cigarette ne l’aurait pas réparée, et demain je serai fier d’être resté libre.</dd></div>
 <div><dt>Apéro, répète, concert</dt><dd>Je garde ma vie, mes sorties et mes amis fumeurs. Je n’ai rien à leur envier, et pas de leçon à leur faire.</dd></div>
 <div><dt>Je doute</dt><dd>J’ai arrêté pour moi, et je n’ai rien perdu. La décision est prise : il ne reste qu’à en profiter.</dd></div>
-</dl><p class="soft"><small>Idées d’Allen Carr, reformulées. Pour le texte d’origine, relis les chapitres 20 et 21 de ton livre, à partir de la page 273.</small></p></dialog>
+</dl><p data-livre-bloc hidden><a class="bk" data-livre target="_blank" rel="noopener">Ouvrir mon livre</a></p><p class="soft"><small>Idées d’Allen Carr, reformulées. Pour le texte d’origine, relis les chapitres 20 et 21 de ton livre, à partir de la page 273.</small></p></dialog>
 <style>#set form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-items:end}</style>
 <section id="set" class="band alt" hidden><div class="in"><h2>Mes réglages</h2><p>Ces chiffres servent à tous les calculs.</p><form id="sf">
 <div><label for="s1">Date d’arrêt</label><input id="s1" type="date" required></div><div><label for="s2">Cigarettes par jour, avant</label><input id="s2" type="number" min="1" max="200" required></div><div><label for="s3">Prix du paquet le jour de l’arrêt</label><input id="s3" type="number" min="0.1" step="0.01" required></div><div><label for="s4">Cigarettes par paquet</label><input id="s4" type="number" min="1" max="100" required></div><button class="go">Enregistrer</button></form><p id="sm" role="status" style="margin-top:12px"></p></div></section>
@@ -281,6 +288,12 @@ $('gl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sav
 $('gg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f={...(S.felt||{})},k=b.dataset.f;if(f[k])delete f[k];else f[k]=today();saveS({...S,felt:f},$('gm'))});
 $('kt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kf=b.dataset.k;future()}});
 document.querySelectorAll('[data-memo]').forEach(b=>b.addEventListener('click',()=>$('memo').showModal()));$('mx').addEventListener('click',()=>$('memo').close());$('memo').addEventListener('click',e=>{if(e.target===$('memo'))$('memo').close()});
+// Espace privé : liste personnelle et lien du livre (jamais copiés sur la page publique)
+let LX=[],ask='';
+function prive(){const l=LX.find(x=>x.id==='livre'),u=l&&/^https:\/\/www\.icloud\.com\//.test(l.url||'')?l.url:'';document.querySelectorAll('[data-livre]').forEach(a=>{a.hidden=!u;if(u)a.href=u});document.querySelector('[data-livre-bloc]').hidden=!u;
+ const N=LX.filter(x=>x.text).sort((a,b)=>(a.at||'')<(b.at||'')?1:-1);$('lx').innerHTML=N.map(x=>`<li><span>${esc(x.text)}</span><button type="button" data-x="${esc(x.id)}">${ask===x.id?'Confirmer':'Retirer'}</button></li>`).join('')||'<li>Ta liste est vide. Commence par ce qui te vient en premier.</li>'}
+$('lf2').addEventListener('submit',async e=>{e.preventDefault();const text=$('av').value.trim();if(!text)return;try{await db.doc('prive/n'+Date.now().toString(36)).set({text,at:new Date().toISOString()});$('av').value='';$('lm').textContent='C’est noté, et c’est derrière toi.'}catch(r){$('lm').textContent=fail(r)}});
+$('lx').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.x;if(ask!==id){ask=id;prive();return}ask='';try{await db.doc('prive/'+id).delete();$('lm').textContent='Retiré.'}catch(r){$('lm').textContent=fail(r)}prive()});
 $('un').addEventListener('click',e=>{const b=e.target.closest('button');if(b){un=+b.dataset.u;charts()}});
 const focusBar=(id,i)=>$(id).children[i]?.focus();
 $('h1').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b1=+b.dataset.i;charts();focusBar('h1',b1)}});$('h2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b2=+b.dataset.i;sim();focusBar('h2',b2)}});
@@ -316,9 +329,10 @@ async function start(st){
  if(!db){clearTimeout(tm);$('nl').textContent='Connecte-toi à Claude pour retrouver ton suivi.';return}
  const err=()=>{clearTimeout(tm);if(!S)$('nl').textContent='Ce suivi est privé ou momentanément inaccessible.'};
  db.collection('days').onSnapshot(s=>{D={};s.docs.forEach(d=>D[d.id]=d.data());if(S){if(!touched)loadForm();render()}},err);
+ if(!RO){$('laisse').hidden=false;if(st&&st.av)$('av').value=st.av||'';prive();db.collection('prive').onSnapshot(s=>{LX=s.docs.map(d=>({...d.data(),id:d.id}));prive()},()=>{$('laisse').hidden=true})}
  db.doc('settings/main').onSnapshot(s=>{if(s.exists){clearTimeout(tm);const first=!S;S=s.data();first?show():render()}else if(!(s.metadata&&s.metadata.fromCache)){clearTimeout(tm);$('nl').textContent='Prêt à commencer ?';$('stage').textContent='Renseigne tes chiffres juste en dessous.';$('set').hidden=false}},err);
 }
-const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({touched,day,draft,how:$('how').value,note:$('note').value}));
+const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({touched,day,draft,how:$('how').value,note:$('note').value,av:$('av').value}));
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
 setInterval(()=>{if(S&&today()!==shown)render()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 }</script></body></html>
