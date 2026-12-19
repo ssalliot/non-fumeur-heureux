@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Non-fumeur heureux</title>
+<meta name="claude:search" content="Application de suivi d'arrêt du tabac, en français. On y répond chaque jour à quelques questions (fumé ou non, envie, souffle, humeur) et on y voit les jours sans fumer, l'argent économisé, les cigarettes évitées, des histogrammes, des anneaux, un simulateur de hausse du prix du paquet, une courbe de gains avec objectifs d'achat, des poumons qui se remplissent et les étapes de récupération du corps. Quatre onglets (Aujourd'hui, Gains, Corps, Journal) et un grand paysage de lever de soleil. Autres noms : compteur sans tabac, journal de sevrage, quit smoking tracker.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#0d2430);--ink:light-dark(#10303d,#fdf0dc);--soft:light-dark(#4a6470,#b3c6cc);--deep:light-dark(#0f4a5c,#123a49);--field:light-dark(#ffe0ad,#17404f);--hot:light-dark(#c8401a,#ff8f5e);--line:light-dark(#dccfb6,#2f5361);--card:light-dark(#fff,#0a1c26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h2{font-size:clamp(27px,4vw,38px);line-height:1.1;margin:0 0 8px;font-weight:700}p{margin:0 0 14px;max-width:66ch}
+.soft{color:var(--soft)}small{font-size:14px}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}input,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+button{min-height:44px;padding:9px 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+button[aria-pressed=true]{background:light-dark(#0f4a5c,#ffd08a);color:light-dark(#fff,#10303d);border-color:transparent}
+.go{background:#c8401a;border-color:#c8401a;color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hero{position:relative;min-height:min(600px,88vh);background:linear-gradient(light-dark(#ff9c74,#14324a),light-dark(#ffe3a0,#d97a55));overflow:hidden;color:light-dark(#10303d,#fff)}
+#hero svg{position:absolute;inset:0;width:100%;height:100%}
+#hero .in{position:relative;padding:30px max(5vw,16px);max-width:1180px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 18px}
+#n{font-size:clamp(110px,26vw,210px);font-weight:700;line-height:.85;letter-spacing:-.04em}
+#nl{font-size:clamp(21px,3.5vw,30px);font-weight:600;margin:12px 0 4px}
+#stage{max-width:34ch}
+.sum{background:var(--deep);color:#fff}.sum .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}
+.sum b{display:block;font-size:clamp(30px,5vw,46px);line-height:1.1;white-space:nowrap}
+</style>
+<style>
+#nav{position:fixed;z-index:5;inset:auto 0 0;display:flex;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
+#nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-size:13px;font-weight:500;color:var(--soft);text-decoration:none;border-radius:12px}#nav a[aria-current]{color:var(--hot);font-weight:700}
+body{padding-bottom:78px}html{scroll-padding-top:16px}
+@media(min-width:760px){#nav{inset:0 0 auto;justify-content:center;gap:6px;border-top:0;border-bottom:1.5px solid var(--line);padding:6px}#nav a{flex:none;flex-direction:row;gap:9px;padding:0 20px;min-height:46px;font-size:16px}body{padding:61px 0 0}html{scroll-padding-top:76px}}
+</style><nav id="nav" aria-label="Sections" hidden><a href="#jour"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg>Aujourd’hui</a><a href="#gains"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12M10 20V5M16 20V9M22 20H2"/></svg>Gains</a><a href="#corps"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20C5 15 3 11 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 11 19 15 12 20Z"/></svg>Corps</a><a href="#journal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Journal</a></nav>
+<header id="hero">
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g id="sun"><circle r="135" fill="#fff3cf" opacity=".35"/><circle r="88" fill="#fff6dc"/></g>
+<path d="M0 400C150 330 240 380 380 300S640 360 780 270s260 60 420 10V600H0Z" fill="#f0805a" opacity=".55"/>
+<path d="M0 470C170 400 300 455 470 390s300 50 440-10 180 0 290-40V600H0Z" fill="#b8606a" opacity=".5"/>
+<path d="M0 530C200 460 350 520 560 470s380 20 640-50V600H0Z" fill="#2c5f70"/>
+<path d="M560 470C780 455 940 490 1200 420V600H700C720 550 660 510 560 470Z" fill="#1c4d5e"/>
+<path d="M0 575C260 530 520 590 760 545s300 10 440-15V600H0Z" fill="light-dark(#0f4a5c,#123a49)" style="fill:var(--deep)"/>
+</svg>
+<div class="in"><h1>Non-fumeur heureux</h1><div id="n" aria-live="polite"></div><div id="nl">Chargement…</div><p id="stage"></p><p id="won"></p></div>
+</header>
+<main id="app" hidden>
+<div data-t="jour"><section class="band sum"><div class="in">
+<div><b id="eur"></b>économisés</div><div><b id="cig"></b>cigarettes évitées</div><div><b id="paq"></b>paquets évités</div></div></section>
+
+<style>
+#q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 48px}
+.row{margin-bottom:20px}.row>span,label{display:block;font-weight:600;margin-bottom:7px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts.s button{flex:1;padding:9px 0}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:4px}
+#tip{background:var(--field);border-radius:16px;padding:24px;align-self:start}#tip p:first-of-type{font-size:22px;line-height:1.3;font-weight:600}
+</style>
+<section class="band"><div class="in"><h2 id="qt">Et aujourd’hui ?</h2><p class="soft" id="qs"></p>
+<div id="q"><form id="f">
+<div class="row"><span>As-tu fumé ?</span><div class="opts" data-k="smoked"><button type="button" data-v="0">Non, je ne fume pas</button><button type="button" data-v="1">J’ai craqué</button></div></div>
+<div class="row" id="howrow" hidden><label for="how">Combien de cigarettes ?</label><input id="how" type="number" min="1" max="200" inputmode="numeric" value="1"></div>
+<div class="row"><span>Envie de fumer</span><div class="opts s" data-k="envie"></div><div class="ends"><span>Aucune</span><span>Très forte</span></div></div>
+<div class="row"><span>Souffle</span><div class="opts s" data-k="souffle"></div><div class="ends"><span>Court</span><span>Excellent</span></div></div>
+<div class="row"><span>Humeur</span><div class="opts s" data-k="humeur"></div><div class="ends"><span>Difficile</span><span>Heureux</span></div></div>
+<div class="row"><label for="note">Un mot sur la journée (facultatif)</label><textarea id="note" rows="2" maxlength="600"></textarea></div>
+<button class="go">Enregistrer ma journée</button> <button type="button" id="back" hidden>Revenir à aujourd’hui</button>
+<p id="msg" role="status" style="margin-top:12px"></p></form>
+<aside id="tip"><p id="th"></p><p id="tb"></p><small>Pensée du jour, reformulée d’après les grandes idées de la méthode Allen Carr. Application personnelle, sans lien avec sa marque.</small></aside></div></div></section>
+
+</div><div data-t="gains"><style>
+.alt{background:var(--field)}
+#rng{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#rng button{flex:1 0 84px;padding:8px 6px;line-height:1.25}#rng b{display:block;font-size:18px;white-space:nowrap}
+#ch{display:block;width:100%;height:300px;overflow:visible}#ch text{font:500 14px Outfit,sans-serif;fill:var(--ink)}
+#sl{padding:0;border:0;background:none;accent-color:#c8401a}
+#at{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 22px;margin:10px 0 0}#at b{display:block;font-size:clamp(25px,4vw,36px);line-height:1.1;white-space:nowrap}
+#atb{margin:14px 0 0;font-weight:600}
+h3{font-size:24px;margin:40px 0 4px}
+#gl{list-style:none;margin:12px 0 0;padding:0}#gl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-top:1.5px solid light-dark(#e5bd7d,#2f5b6b)}
+#gl .bar{grid-column:1/-1;max-width:none;margin:0;height:14px;background:light-dark(#fff6e2,#0a1c26)}#gl button{font-size:15px;padding:6px 12px}
+.bar{height:10px;border-radius:7px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--hot)}
+#goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;align-items:end;margin-top:18px}
+#nx{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:8px 26px;align-items:center;background:light-dark(#0f4a5c,#0a1c26);color:#fff;border-radius:18px;padding:22px;margin:14px 0}#nx svg{width:100%}#nx b{display:block;font-size:clamp(25px,4.5vw,36px);line-height:1.1;margin:2px 0 6px}#nx .bar{background:#ffffff33;height:14px;margin-top:12px}#nx .bar i{background:#ff8f5e}
+#gl li{grid-template-columns:52px minmax(0,1fr) auto!important}#gl svg{width:52px}#gl .won{color:light-dark(#0f4a5c,#ffd08a);font-weight:600}.tabs{display:flex;gap:8px;flex-wrap:wrap}select{font:inherit;color:inherit;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+@media(max-width:560px){#nx{grid-template-columns:minmax(0,1fr);gap:12px}#nx svg{width:120px}}
+@media(min-width:900px){#gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}#ch{height:380px}#hy{columns:2;column-gap:48px}#hy li{break-inside:avoid}}
+@media(min-width:1500px){.in{max-width:1320px}#hero .in{max-width:1500px}#hero{min-height:860px}}
+@media(min-width:2000px){body{zoom:1.25}}
+#ch text{paint-order:stroke;stroke:var(--field);stroke-width:5px;stroke-linejoin:round}
+#won{display:inline-block;margin:6px 0 0;padding:8px 14px;border-radius:10px;background:#0f4a5c;color:#fff;font-weight:600}#won:empty{display:none}
+</style>
+<section class="band alt"><div class="in"><h2>Ce que je gagne dans le temps</h2><p id="rate"></p><div id="rng"></div>
+<svg id="ch" role="img" aria-label="Courbe de mes économies dans le temps, avec mes objectifs d’achat"></svg>
+<label for="sl">Glisse pour voyager dans le temps</label><input id="sl" type="range" min="0" max="181" step="1">
+<div id="at" aria-live="polite"></div><p id="atb"></p>
+<h3>Mes paliers</h3><p>Chaque palier est calculé comme si toutes tes économies allaient vers lui. <span id="seen"></span></p><div id="nx"></div><div class="tabs" id="kt"></div><ul id="gl"></ul>
+<form id="goal"><div><label for="gn">Ajouter un palier</label><input id="gn" maxlength="60" placeholder="Une pédale d’effet" required></div><div><label for="gp">Prix en euros</label><input id="gp" type="number" min="1" step="0.01" inputmode="decimal" required></div><div><label for="gk">Famille</label><select id="gk"><option value="tel">Téléphone</option><option value="ordi">Ordinateur</option><option value="tv">Image et son</option><option value="auto">Voiture</option><option value="autre" selected>Autre</option></select></div><button class="go">Ajouter</button></form><p id="gr" role="status" style="margin-top:12px"></p></div></section>
+
+<style>
+#gr2{--c1:light-dark(#c8401a,#e0683c);--c2:light-dark(#0a7bb5,#2f8fd0);--c3:light-dark(#b07d00,#b58a1c);--c4:light-dark(#8a4fb0,#b06ac8);--rest:light-dark(#d9d2c3,#4b6570)}
+#gr2 h3{margin-top:44px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.hist{display:flex;gap:clamp(3px,1vw,10px);height:250px;align-items:stretch;margin-top:10px}
+.hist button{flex:1;border:0;background:none;padding:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;border-radius:6px}
+.hist span{font-size:13px;padding-top:6px;line-height:1.2;height:26px}.hist .st{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-bottom:2px solid var(--line)}
+.hist i{display:block;border-radius:5px 5px 0 0}.hist i+i{border-radius:0}.hist button[aria-pressed=true]{background:var(--field);color:var(--ink)}.hist button[aria-pressed=true] span{font-weight:700}
+.read{font-weight:600;margin:12px 0 6px;min-height:26px}.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}.key i,.leg i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 48px}
+.pie{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:22px;align-items:center;margin-top:14px}.pie svg{width:100%;display:block}.pie text{fill:var(--ink);font-family:Outfit,sans-serif;text-anchor:middle}
+.leg{list-style:none;margin:0;padding:0}.leg li{padding:5px 0}.leg b{display:block;padding-left:21px;font-size:20px;line-height:1.2}
+#packs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}#packs svg{width:34px;height:50px}
+#sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 40px}#sim input{padding:0;border:0;background:none;accent-color:#c8401a}
+#pl{list-style:none;padding:0;margin:12px 0}#pl li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1.5px solid var(--line);padding:8px 0;min-height:60px}#pl b{font-size:22px}
+#pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;align-items:end}
+@media(max-width:440px){.pie{grid-template-columns:minmax(0,1fr)}.pie svg{max-width:190px;margin:auto}.hist span{font-size:13px}.hist button:nth-child(even) span{visibility:hidden}}
+</style>
+<section class="band" id="gr2"><div class="in"><h2>Mes graphiques</h2><p>Touche une barre pour lire son détail.</p>
+<h3 style="margin-top:20px">Mois par mois</h3><div class="tabs" id="un"><button type="button" data-u="0">Euros</button><button type="button" data-u="1">Cigarettes</button><button type="button" data-u="2">Paquets</button></div>
+<div class="hist" id="h1"></div><p class="read" id="r1" aria-live="polite"></p><div class="key"><span><i style="background:var(--c1)"></i>Déjà gagné</span><span><i style="background:var(--c3)"></i>À venir si je continue</span></div>
+<div class="two"><div><h3>Ma première année, en cadeaux</h3><p>Ce qu’un an d’économies peut payer en tout, en commençant par le palier le moins cher.</p><div class="pie" id="p1"></div></div>
+<div><h3>Mes journées depuis l’arrêt</h3><p>Chaque jour terminé, d’après mon journal.</p><div class="pie" id="p2"></div></div></div>
+<h3>Le mur des paquets jamais fumés</h3><p id="pk"></p><div id="packs" aria-hidden="true"></div>
+<h3>Le simulateur</h3><p>Et si le paquet continue d’augmenter ? Les hausses sont ici une hypothèse, appliquée chaque 1er janvier après le dernier prix connu.</p>
+<div id="sim"><div><label for="hi">Hausse par an : <span id="hv"></span></label><input type="range" id="hi" min="0" max="15" step="0.5" value="4"></div><div><label for="yr">Durée : <span id="yv"></span></label><input type="range" id="yr" min="3" max="20" step="1" value="10"></div></div>
+<div class="hist" id="h2"></div><p class="read" id="r2" aria-live="polite"></p><div class="key"><span><i style="background:var(--c1)"></i>Au dernier prix connu</span><span><i style="background:var(--c2)"></i>En plus grâce aux hausses évitées</span></div>
+<h3>Le prix de mon paquet</h3><p>Chaque jour est compté au prix en vigueur ce jour-là. Les économies passées ne bougent donc pas quand le prix change.</p><ul id="pl"></ul>
+<form id="pf"><div><label for="pd">Nouveau prix à partir du</label><input type="date" id="pd" required></div><div><label for="pp">Prix du paquet en euros</label><input type="number" id="pp" min="0.1" step="0.01" inputmode="decimal" required></div><button class="go">Ajouter ce prix</button></form><p id="pm" role="status" style="margin-top:12px"></p>
+</div></section>
+
+</div><div data-t="corps"><style>
+#gain{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 48px;align-items:start;margin-top:20px}
+#lung{width:100%;max-width:300px;display:block;margin:auto}#lt{text-align:center;margin:8px auto 0}
+#gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:24px 30px}#gg h4{font-size:20px;margin:0}#gg p{margin:2px 0 8px}#gg .bar{margin:4px 0 10px}#gg small{display:block;color:var(--soft)}#gg button{margin-top:2px}
+@media(max-width:720px){#gain{grid-template-columns:minmax(0,1fr)}#lung{max-width:230px}}
+</style>
+<section class="band alt"><div class="in"><h2>Ce que je gagne en vie</h2><p>L’idée centrale d’Allen Carr : je ne renonce à rien, je récupère. Touche « Je le ressens » quand un gain devient réel pour toi.</p>
+<div id="gain"><div><svg id="lung" viewBox="0 0 300 290" role="img" aria-label="Poumons qui se remplissent au fil des jours"><defs><clipPath id="lc"><path d="M128 92C108 62 78 60 56 98 28 146 12 206 20 250c5 26 34 28 62 18 34-12 50-18 52-48 2-44 4-98-6-128Z"/><path d="M172 92c20-30 50-32 72 6 28 48 44 108 36 152-5 26-34 28-62 18-34-12-50-18-52-48-2-44-4-98 6-128Z"/></clipPath></defs>
+<g clip-path="url(#lc)"><rect width="300" height="290" fill="var(--line)"/><g id="lf"><path d="M0 12Q37-6 75 12T150 12 225 12 300 12V300H0Z" fill="#f0805a"/><path d="M0 22Q37 40 75 22T150 22 225 22 300 22V300H0Z" fill="#dc5f3f"/></g></g>
+<path d="M150 12V92M150 88Q146 112 112 130M150 88Q154 112 188 130M112 130L80 170M112 130L106 190M188 130L220 170M188 130L194 190" fill="none" style="stroke:light-dark(#0f4a5c,#9cc6d2)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="lt"></p></div><div id="gg"></div></div><p id="gm" role="status" style="margin-top:16px"></p></div></section>
+
+<style>
+#body{list-style:none;margin:24px 0;padding:0}#body li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 18px;padding:0 0 22px;position:relative}
+#body .t{font-weight:600;text-align:right;padding-right:18px;border-right:4px solid var(--line)}#body .ok .t{border-color:var(--deep)}#body .now .t{border-color:var(--hot)}
+#body h3{margin:0;font-size:19px;line-height:1.3}#body p{margin:2px 0 4px}#body em{font-style:normal;font-size:15px;font-weight:600}.now em{color:var(--hot)}
+#body .bar{margin-top:6px;max-width:420px}
+@media(max-width:480px){#body li{grid-template-columns:92px minmax(0,1fr)}#body .t{font-size:15px;padding-right:12px}}
+</style>
+<section class="band"><div class="in"><h2>Ce que mon corps récupère</h2><p class="soft">Repères moyens, comptés depuis ta dernière cigarette. Ils décrivent la population générale, pas une mesure de ton corps : ton âge, tes années de tabac et ta santé font varier les délais.</p><ol id="body"></ol>
+<p class="soft"><small>Sources : <a href="https://www.who.int/tobacco/quitting/benefits/en/">Organisation mondiale de la santé</a>, <a href="https://www.emro.who.int/timeliner/index.html">OMS Méditerranée orientale</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5466643/table/Tab1">McEwen et al.</a>, <a href="https://www.vidal.fr/maladies/psychisme/arreter-fumer-cigarette-tabac/benefices.html">Vidal</a>. Si tu suis un traitement régulier, préviens ton médecin ou ton pharmacien que tu as arrêté : certaines doses peuvent devoir être revues. Une douleur dans la poitrine ou un essoufflement inhabituel : appelle le 15.</small></p></div></section>
+
+</div><div data-t="journal"><style>
+#hy{list-style:none;margin:12px 0;padding:0}#hy li{display:grid;grid-template-columns:12px 96px minmax(0,1fr);gap:0 14px;padding:11px 0;border-top:1.5px solid light-dark(#e5bd7d,#2f5b6b)}#hy i{width:12px;height:12px;border-radius:50%;margin-top:7px}#hy span{overflow-wrap:anywhere}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px;margin:18px 0}
+#cal button{padding:4px 0;min-height:50px;line-height:1.15;border-radius:9px;font-size:16px}#cal small{display:block;font-size:13px}
+#cal .no{background:light-dark(#0f4a5c,#6fb3c4);color:light-dark(#fff,#0a1c26);border-color:transparent}#cal .yes{background:#c8401a;color:#fff;border-color:#c8401a}
+#jr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:30px 48px}
+.tr{margin-bottom:18px}.cols{display:flex;align-items:end;gap:4px;height:64px;border-bottom:2px solid var(--line)}.cols i{flex:1;background:var(--deep);border-radius:3px 3px 0 0}.cols i.h{background:var(--hot)}
+:root[data-theme=dark] .cols i:not(.h){background:#6fb3c4}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cols i:not(.h){background:#6fb3c4}}
+</style>
+<section class="band alt"><div class="in" id="jr"><div><h2>Mon journal</h2><p>Touche un jour pour le remplir ou le corriger. Bleu : pas fumé. Rouge : craqué.</p><div id="cal"></div><p id="miss"></p></div>
+<div><h2>Mes 14 derniers jours</h2><div id="trend"></div></div></div><div class="in"><h2 style="margin-top:44px">Mon historique</h2><p>Les paliers franchis, les étapes du corps, les prix, les craquages et tes mots, jour après jour.</p><ul id="hy"></ul><button type="button" id="hb"></button></div></section>
+<section class="band"><div class="in"><h2>Un moment difficile ?</h2><p>Une envie passe, que tu fumes ou non. Change de pièce, respire lentement, joue un morceau, et laisse-la retomber. Si c’est dur, les tabacologues de Tabac info service répondent au <a href="tel:3989">39 89</a>, et les substituts nicotiniques sont une aide reconnue, même si la méthode Allen Carr s’en passe.</p><p class="soft" id="priv">Tes réponses sont enregistrées à part de la page et réservées au propriétaire de l’application.</p><button id="opt">Modifier mes réglages</button></div></section></div>
+</main>
+<style>#set form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-items:end}</style>
+<section id="set" class="band alt" hidden><div class="in"><h2>Mes réglages</h2><p>Ces chiffres servent à tous les calculs.</p><form id="sf">
+<div><label for="s1">Date d’arrêt</label><input id="s1" type="date" required></div><div><label for="s2">Cigarettes par jour, avant</label><input id="s2" type="number" min="1" max="200" required></div><div><label for="s3">Prix du paquet le jour de l’arrêt</label><input id="s3" type="number" min="0.1" step="0.01" required></div><div><label for="s4">Cigarettes par paquet</label><input id="s4" type="number" min="1" max="100" required></div><button class="go">Enregistrer</button></form><p id="sm" role="status" style="margin-top:12px"></p></div></section>
+<script>{
+const $=i=>document.getElementById(i),pad=x=>String(x).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dt=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},gap=(a,b)=>Math.round((Date.UTC(...ymd(b))-Date.UTC(...ymd(a)))/864e5);
+function ymd(s){const[a,b,c]=s.split('-').map(Number);return[a,b-1,c]}
+const add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},addM=(s,m)=>{const d=dt(s),j=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);d.setDate(Math.min(j,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)};
+const nf=(x,k=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:k,maximumFractionDigits:k}),eur=(x,k=0)=>nf(x,k)+' €',long=s=>dt(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er '),un1=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tips=[["Je ne me prive de rien.","La cigarette ne m’offrait pas un vrai plaisir : elle calmait surtout le manque créé par la précédente."],["Chaque envie est un manque qui s’éteint.","Elle est la trace de l’ancienne dépendance, pas la preuve que fumer me manque vraiment."],["Juste une, ça n’existe pas.","Une seule cigarette suffit à relancer la chaîne. La refuser, c’est rester libre."],["Je ne suis pas en train d’arrêter. C’est fait.","Je n’attends pas de devenir non-fumeur : je le suis depuis ma dernière cigarette."],["Les bons moments restent bons.","Le café, la répète, le concert : c’était eux, le plaisir. La cigarette s’était simplement invitée."],["Le stress ne disparaît pas dans la fumée.","Un fumeur vit avec une tension de plus, celle du manque. Je viens de m’en débarrasser."],["Je n’envie pas les fumeurs.","Beaucoup aimeraient être à ma place. Je peux les regarder avec bienveillance, sans regret."],["Penser à la cigarette n’est pas un échec.","C’est normal après des années. Ce qui compte, c’est ce que je me dis ensuite : quelle chance d’en être sorti."]];
+const steps=[[.014,0,"20 minutes","Le cœur se calme","La tension et le rythme cardiaque redescendent."],[.5,0,"12 heures","Le sang se nettoie","Le monoxyde de carbone revient à un niveau normal."],[1,0,"24 heures","Les poumons font le ménage","Ils commencent à évacuer le mucus et les résidus de fumée."],[2,0,"48 heures","Le goût et l’odorat reviennent","Les plats et les odeurs gagnent en relief."],[3,0,"72 heures","Respirer devient plus facile","Les bronches se relâchent et l’énergie remonte."],[14,28,"2 à 4 semaines","La tête s’apaise","Nervosité, sommeil agité et difficultés de concentration s’estompent en général."],[14,84,"2 à 12 semaines","Le souffle et le sport","La circulation et la fonction pulmonaire s’améliorent : l’effort coûte moins."],[30,270,"1 à 9 mois","Moins de toux","La toux et l’essoufflement diminuent."],[365,0,"1 an","Le cœur bien mieux protégé","Le risque de maladie coronarienne tombe à environ la moitié de celui d’un fumeur."],[1826,5479,"5 à 15 ans","Le risque d’AVC","Il rejoint celui d’un non-fumeur."],[3652,0,"10 ans","Le cancer du poumon","Le risque tombe à environ la moitié de celui d’un fumeur."],[5479,0,"15 ans","Un cœur de non-fumeur","Le risque coronarien rejoint celui d’une personne qui ne fume pas."]];
+let db=null,S=null,D={},day=null,draft={},touched=false,shown='',restore=null;
+document.querySelectorAll('.opts.s').forEach(o=>o.innerHTML=[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-label="${v} sur 5">${v}</button>`).join(''));
+const today=()=>iso(new Date()),cur=()=>day||today();
+function paintForm(){document.querySelectorAll('.opts').forEach(o=>{const v=draft[o.dataset.k];o.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(o.dataset.k==='smoked'?v!=null&&(+b.dataset.v?v>0:v===0):v===+b.dataset.v)))});$('howrow').hidden=!(draft.smoked>0)}
+function loadForm(){const e=D[cur()]||{};draft={smoked:e.smoked,envie:e.envie,souffle:e.souffle,humeur:e.humeur};$('how').value=e.smoked>0?e.smoked:1;$('note').value=e.note||'';touched=false;paintForm()}
+function render(){
+ if(!S)return;const t=today();if(shown&&shown!==t&&!day&&!touched)loadForm();shown=t;
+ const el=Math.max(0,gap(S.start,t)),slips=Object.keys(D).filter(k=>k>=S.start&&k<=t&&D[k].smoked>0).sort(),last=slips.at(-1),run=Math.max(0,last?gap(last,t):el),sc=slips.reduce((a,k)=>a+D[k].smoked,0);
+ const av=Math.max(0,el*S.perDay-sc),u=priceAt(t)/S.packSize,perE=S.perDay*u,sv=Math.max(0,gross(el)-slipCost(t));
+ $('n').textContent=nf(run);$('nl').textContent=(run>1?'jours':'jour')+' sans fumer';
+ $('stage').textContent=last?(run<1?'Un faux pas n’efface rien. Tu sais déjà vivre sans, et tu repars maintenant.':`Reparti depuis le ${long(last)}. Au total, ${pl(el-slips.length+(slips.includes(t)?1:0),'jour')} sans tabac depuis le ${long(S.start)}.`):run<3?'Les premiers jours sont les plus intenses. La nicotine s’en va.':run<14?'Le plus dur du manque physique est en général derrière toi.':run<28?'Les nerfs se calment, le souffle commence à revenir.':run<90?'Ton corps récupère, et les habitudes se refont sans elle.':run<365?'La liberté est devenue ton quotidien.':'Plus d’un an de liberté.';
+ const p=Math.min(1,Math.log(1+run)/Math.log(366));$('sun').setAttribute('transform',`translate(${820+p*60} ${400-p*260})`);
+ $('eur').textContent=eur(sv,Math.abs(sv-Math.round(sv))>.004?2:0);$('cig').textContent=nf(av);$('paq').textContent=un1(av/S.packSize);
+ const T=tips[((gap('2026-01-01',t)%tips.length)+tips.length)%tips.length];$('th').textContent=T[0];$('tb').textContent=T[1];
+ $('qt').textContent=day&&day!==t?'Le '+long(day):'Et aujourd’hui ?';$('back').hidden=!day||day===t;$('qs').textContent=D[cur()]?'Déjà enregistré. Tu peux encore modifier.':'Réponds honnêtement, ça prend vingt secondes.';
+ $('rate').textContent=`Chaque jour sans fumer, c’est ${nf(S.perDay)} cigarettes en moins et ${eur(perE,2)} gardés, au prix actuel du paquet.`+(()=>{const n=(S.prices||[]).filter(x=>x.from>t).sort((a,b)=>a.from<b.from?-1:1)[0];return n?` À partir du ${long(n.from)}, le paquet passe à ${eur(n.price,2)} : ce sera ${eur(S.perDay*n.price/S.packSize,2)} par jour.`:''})();
+ M={sc,el,run,t,slips,cost:slipCost(t)};future();lives();charts();
+ const next=steps.findIndex(s=>run<s[0]);
+ $('body').innerHTML=steps.map((s,i)=>{const[a,b,l,h,x]=s,done=run>=(b||a),on=!done&&run>=a,nx=i===next||(next>=0&&!on&&!done&&a===steps[next][0]);return`<li class="${done?'ok':on||nx?'now':''}"><div class="t">${l}</div><div><h3>${h}</h3><p>${x}</p>${done?'<em>Étape passée</em>':on?`<em>En cours</em><div class="bar"><i style="width:${(run-a)/(b-a)*100}%"></i></div>`:nx?`<em>${a-run>1?'Commence dans '+nf(a-run)+' jours':'Commence demain'}</em><div class="bar"><i style="width:${run/a*100}%"></i></div>`:`<span class="soft">À partir du ${long(add(t,Math.ceil(a-run)))}</span>`}</div></li>`}).join('');
+ const from=gap(S.start,t)>27?add(t,-27):S.start,N=gap(from,t)+1;
+ $('cal').innerHTML=Array.from({length:Math.max(0,N)},(_,i)=>{const k=add(from,i),e=D[k],st=e?(e.smoked>0?'craqué':'pas fumé'):'sans réponse';return`<button type="button" data-d="${k}" class="${e?(e.smoked>0?'yes':'no'):''}" aria-label="${long(k)}, ${st}"><small>${dt(k).toLocaleDateString('fr-FR',{weekday:'short'}).slice(0,3)}</small>${dt(k).getDate()}</button>`}).join('');
+ let m=0;for(let k=S.start;k<t;k=add(k,1))if(!D[k])m++;$('miss').textContent=m?`${pl(m,'jour')} sans réponse, compté${m>1?'s':''} comme non fumé${m>1?'s':''}.`:'';
+ const L=Array.from({length:14},(_,i)=>add(t,i-13));
+ $('trend').innerHTML=[['envie','Envie de fumer','h'],['souffle','Souffle',''],['humeur','Humeur','']].map(([k,l,c])=>{const v=L.map(x=>+(D[x]||{})[k]||0),g=v.filter(Boolean);return`<div class="tr"><strong>${l}</strong> <span class="soft">${g.length?'moyenne '+un1(g.reduce((a,b)=>a+b)/g.length)+' sur 5':'pas encore de réponse'}</span><div class="cols">${v.map(x=>`<i class="${c}" style="height:${x*20}%"></i>`).join('')}</div></div>`}).join('');
+}
+const KN={tel:['Téléphones','var(--c1)'],ordi:['Ordinateurs','var(--c2)'],tv:['Image et son','var(--c3)'],auto:['Voitures','var(--c4)'],autre:['Autres','var(--soft)']},kd=g=>KN[g.kind]?g.kind:'autre';
+const PIC={tel:'<rect x="36" y="6" width="38" height="68" rx="8" fill="#10303d" stroke="#f3c98b" stroke-width="3"/><rect x="41" y="12" width="28" height="56" rx="4" fill="#f0805a"/><path d="M41 50Q55 36 69 48V64a4 4 0 0 1-4 4H45a4 4 0 0 1-4-4Z" fill="#ffe3a0"/>',ordi:'<rect x="22" y="12" width="66" height="44" rx="5" fill="#10303d" stroke="#cfdde1" stroke-width="3"/><path d="M27 51V40Q46 22 60 36T83 30V51Z" fill="#f0805a"/><path d="M10 60H100L94 69H16Z" fill="#cfdde1"/>',tv:'<rect x="8" y="10" width="94" height="54" rx="4" fill="#10303d" stroke="#8fa6ae" stroke-width="3"/><circle cx="74" cy="30" r="10" fill="#ffe3a0"/><path d="M12 60V46Q36 24 58 44T98 42V60Z" fill="#f0805a"/><path d="M38 72H72" stroke="#8fa6ae" stroke-width="5" stroke-linecap="round"/>',auto:'<path d="M8 56V42Q10 35 24 33L36 17Q39 13 46 13H70Q76 13 80 18L90 33Q102 35 102 43V56Z" fill="#f0805a"/><path d="M33 33L42 20H55V33ZM60 20H71L80 33H60Z" fill="#d7eef3"/><circle cx="30" cy="57" r="11" fill="#10303d" stroke="#cfdde1" stroke-width="3"/><circle cx="80" cy="57" r="11" fill="#10303d" stroke="#cfdde1" stroke-width="3"/><rect x="95" y="40" width="7" height="6" rx="2" fill="#ffe3a0"/>',autre:'<rect x="22" y="32" width="66" height="40" rx="4" fill="#f0805a"/><rect x="16" y="22" width="78" height="14" rx="4" fill="#dc5f3f"/><path d="M55 22V72M55 22Q36 4 32 14T55 22Q74 4 78 14T55 22" fill="none" stroke="#ffe3a0" stroke-width="6"/>'};
+PIC.son='<path d="M24 50V40a31 31 0 0 1 62 0V50" fill="none" stroke="#8fa6ae" stroke-width="7"/><rect x="14" y="42" width="22" height="32" rx="10" fill="#f0805a"/><rect x="74" y="42" width="22" height="32" rx="10" fill="#f0805a"/>';
+const pic=g=>`<svg viewBox="0 0 110 80" aria-hidden="true">${PIC[g.pic==='son'?'son':kd(g)]}</svg>`;let kf='',all=false;
+function tab(){const k=['gains','corps','journal'].includes(location.hash.slice(1))?location.hash.slice(1):'jour';document.querySelectorAll('[data-t]').forEach(x=>x.hidden=x.dataset.t!==k);$('hero').hidden=!!S&&k!=='jour';document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(S)$('set').hidden=true}
+addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
+let M=null,rg=6,pos=null,un=0,b1=null,b2=null;
+const plist=()=>[{from:S.start,price:S.packPrice},...(S.prices||[]).filter(x=>x.from>S.start).sort((a,b)=>a.from<b.from?-1:1)],priceAt=d=>plist().filter(x=>x.from<=d).at(-1)?.price??S.packPrice;
+function gross(n){const L=plist();let s=0;L.forEach((x,i)=>{const a=gap(S.start,x.from),b=i+1<L.length?gap(S.start,L[i+1].from):1e9;s+=Math.max(0,Math.min(n,b)-a)*x.price});return s*S.perDay/S.packSize}
+const slipCost=t=>Object.keys(D).filter(k=>k>=S.start&&k<=t&&D[k].smoked>0).reduce((a,k)=>a+D[k].smoked*priceAt(k)/S.packSize,0);
+function hist(id,rows,sel){const mx=Math.max(1,...rows.map(x=>x.a+x.b));$(id).innerHTML=rows.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel}" aria-label="${x.full}"><div class="st">${x.b>0?`<i style="height:${x.b/mx*100}%;background:${x.cb}"></i>`:''}${x.a>0?`<i style="height:${x.a/mx*100}%;background:var(--c1)"></i>`:''}</div><span>${x.l}</span></button>`).join('')}
+function pie(id,parts,big,small){const T=parts.reduce((a,x)=>a+x.v,0)||1,R=70,C=2*Math.PI*R;let o=0;const ps=parts.filter(x=>x.v>0);
+ $(id).innerHTML=`<svg viewBox="0 0 180 180" role="img" aria-label="${ps.map(x=>esc(x.n)+' '+x.t).join(', ')}"><g transform="rotate(-90 90 90)">${ps.map(x=>{const l=x.v/T*C,g=ps.length>1?2:0,s=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${x.c}" stroke-width="34" stroke-dasharray="${Math.max(1,l-g)} ${C}" stroke-dashoffset="${-o}"/>`;o+=l;return s}).join('')}</g><text x="90" y="92" font-size="25" font-weight="700">${big}</text><text x="90" y="112" font-size="14">${small}</text></svg><ul class="leg">${ps.map(x=>`<li><i style="background:${x.c}"></i>${esc(x.n)}<b>${x.t}</b></li>`).join('')}</ul>`}
+function past(){const t=M.t,E=[[S.start,'J’ai arrêté de fumer','#c8401a',9]];
+ goals().forEach(g=>{const n=when(g);if(n<=M.el)E.push([add(S.start,n),`Palier franchi : ${g.name}, ${eur(g.price)}`,'light-dark(#b07d00,#ffd08a)',5])});
+ steps.filter(s=>s[0]<=M.run).forEach(s=>E.push([add(t,Math.ceil(s[0])-M.run),`Étape du corps, ${s[2]} : ${s[3].toLowerCase()}`,'light-dark(#0a7bb5,#2f8fd0)',4]));
+ plist().slice(1).filter(x=>x.from<=t).forEach(x=>E.push([x.from,`Le paquet passe à ${eur(x.price,2)}`,'var(--soft)',3]));
+ Object.entries(S.felt||{}).forEach(([k,d])=>{const g=G.find(x=>x[0]===k);if(g)E.push([d,`Je le ressens : ${g[1].toLowerCase()}`,'light-dark(#0a7bb5,#2f8fd0)',2])});
+ Object.keys(D).filter(k=>k>=S.start&&k<=t).forEach(k=>{const e=D[k];if(e.smoked>0)E.push([k,`J’ai craqué : ${pl(e.smoked,'cigarette')}`,'#c8401a',1]);if(e.note)E.push([k,e.note,'var(--soft)',0])});
+ E.sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:a[3]-b[3]);H=E;const s=all?E:E.slice(0,10);$('hy').innerHTML=s.map(x=>`<li><i style="background:${x[2]}"></i><strong>${dt(x[0]).toLocaleDateString('fr-FR',{day:'numeric',month:'short',...(x[0].slice(0,4)!==t.slice(0,4)?{year:'2-digit'}:{})})}</strong><span>${esc(x[1].replace(/ ([:;!?€])/g,'\u00a0$1'))}</span></li>`).join('');$('hb').hidden=E.length<=10;$('hb').textContent=all?'Réduire':`Tout afficher (${E.length})`}
+let H=[];$('hb').addEventListener('click',()=>{all=!all;past()});
+addEventListener('claude:export',e=>e.detail.setRows('#hy',H.map(x=>({Date:x[0],Événement:x[1]}))));
+function charts(){
+ const t=M.t,el=M.el,U=[n=>gross(n),n=>n*S.perDay,n=>n*S.perDay/S.packSize][un],F=[x=>eur(x),x=>nf(x)+' cigarettes',x=>un1(x)+' paquets'][un];
+ let m0=S.start.slice(0,8)+'01';if(el>150)m0=addM(t.slice(0,8)+'01',-5);
+ const rows=Array.from({length:12},(_,i)=>{const s=addM(m0,i),e=addM(m0,i+1),A=Math.max(0,gap(S.start,s)),B=gap(S.start,e);const sl=M.slips.filter(k=>k>=s&&k<e).reduce((a,k)=>a+D[k].smoked*[priceAt(k)/S.packSize,1,1/S.packSize][un],0);
+  const a=Math.max(0,U(Math.min(el,B))-U(Math.min(el,A))-sl),b=Math.max(0,U(Math.max(B,el))-U(Math.max(A,el))),nm=dt(s).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  return{a,b,cb:'var(--c3)',l:dt(s).toLocaleDateString('fr-FR',{month:'short'}).replace('.','').replace('juillet','juil').slice(0,4),full:`${nm} : ${a>0?F(a)+' déjà gagnés':''}${a>0&&b>0?', ':''}${b>0?F(b)+' à venir':''}`}});
+ if(b1==null)b1=Math.max(0,rows.findIndex((_,i)=>addM(m0,i+1)>t));hist('h1',rows,b1);$('r1').textContent=rows[b1].full;document.querySelectorAll('#un button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.u===un)));
+ const Y=money(gap(S.start,addM(S.start,12)));let left=Y;const P=[],by={};goals().forEach(g=>{if(g.price<=left){left-=g.price;(by[kd(g)]??=[]).push(g)}});for(const k in KN)if(by[k]){const v=by[k].reduce((a,g)=>a+g.price,0);P.push({n:by[k].length>1?KN[k][0]+' ('+by[k].length+')':by[k][0].name,v,t:eur(v),c:KN[k][1]})}
+ P.push({n:'Reste libre',v:left,t:eur(left),c:'var(--rest)'});pie('p1',P,eur(Y),'en un an');
+ let ok=0,ko=0,q=0;for(let i=0;i<el;i++){const e=D[add(S.start,i)];e?e.smoked>0?ko++:ok++:q++}
+ pie('p2',[{n:'Sans fumer',v:ok,t:pl(ok,'jour'),c:'var(--c2)'},{n:'Craqué',v:ko,t:pl(ko,'jour'),c:'var(--c1)'},{n:'Sans réponse',v:q,t:pl(q,'jour'),c:'var(--rest)'}],el?nf(ok/el*100)+' %':'0 %','sans fumer');
+ const pk=Math.max(0,el*S.perDay-M.sc)/S.packSize,un_=pk>80?10:1,n=Math.floor(pk/un_);$('pk').textContent=`${un1(pk)} paquets sont restés au tabac.`+(un_>1?' Chaque dessin en vaut 10.':'');
+ $('packs').innerHTML=Array(Math.min(n,400)).fill('<svg viewBox="0 0 34 50"><path d="M9 8V2h4v6M15 8V0h4v8M21 8V3h4v5" fill="#fff6dc" stroke="#b98a5a"/><rect x="2" y="8" width="30" height="41" rx="3" fill="var(--c2)"/><path d="M2 21H32" stroke="#fff" stroke-opacity=".5"/><path d="M9 29l16 12M25 29L9 41" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>').join('');
+ sim();past();
+ $('pl').innerHTML=plist().map((x,i)=>`<li><span><b>${eur(x.price,2)}</b><br><span class="soft">${x.from>t?'à partir du':'depuis le'} ${long(x.from)}</span></span>${i?`<button type="button" data-p="${esc(x.from)}" aria-label="Retirer le prix du ${long(x.from)}">Retirer</button>`:''}</li>`).join('')}
+function sim(){const h=+$('hi').value/100,N=+$('yr').value;$('hv').textContent=un1(h*100)+' %';$('yv').textContent=N+' ans';const L=plist().at(-1),y0=Math.max(+L.from.slice(0,4),+M.t.slice(0,4)),rate=S.perDay/S.packSize;let cum=0,prev=0;const rows=[];
+ for(let i=1;i<=N;i++){const e=gap(S.start,addM(S.start,12*i));for(let y=+S.start.slice(0,4);y<=+S.start.slice(0,4)+i;y++){if(y<=y0)continue;const a=Math.max(prev,gap(S.start,y+'-01-01')),b=Math.min(e,gap(S.start,(y+1)+'-01-01'));if(b>a)cum+=(b-a)*rate*L.price*(Math.pow(1+h,y-y0)-1)}prev=e;const base=money(e);rows.push({a:base,b:cum,cb:'var(--c2)',l:i,full:`${i>1?i+' ans':'1 an'} : ${eur(base+cum)} au total`+(cum>=.5?`, dont ${eur(cum)} grâce aux hausses évitées. Paquet à environ ${eur(L.price*Math.pow(1+h,Math.max(0,+S.start.slice(0,4)+i-y0)),2)}.`:'.')})}
+ if(b2==null||b2>=N)b2=N-1;hist('h2',rows,b2);$('r2').textContent=rows[b2].full}
+const RG=[[3,'3 mois'],[6,'6 mois'],[12,'1 an'],[24,'2 ans'],[60,'5 ans'],[120,'10 ans']];
+const goals=()=>(S.goals||[]).slice().sort((a,b)=>a.price-b.price),money=n=>Math.max(0,gross(n)-M.cost),when=g=>{let a=0,b=200000;while(a<b){const c=(a+b)>>1;money(c)>=g.price-1e-6?b=c:a=c+1}return a};
+const left=n=>n<=M.el?'déjà possible':`le ${long(add(S.start,n))}, dans ${pl(n-M.el,'jour')}`;
+function future(){
+ const end=m=>gap(S.start,addM(S.start,m));while(end(rg)<=M.el&&rg<120)rg=RG[RG.findIndex(x=>x[0]===rg)+1][0];
+ $('rng').innerHTML=RG.map(([m,l])=>`<button type="button" data-m="${m}" aria-pressed="${m===rg}">${l}<b>${eur(money(end(m)))}</b></button>`).join('');
+ const max=Math.max(end(rg),M.el);$('sl').max=max;if(pos==null||pos>max)pos=max;$('sl').value=pos;
+ const A=goals(),now=money(M.el),won=A.filter(g=>g.price<=now),nx=A.find(g=>g.price>now),ks=[...new Set(A.map(g=>kd(g)))];if(kf&&!ks.includes(kf))kf='';
+ const seen=A.map(g=>g.seen).filter(Boolean).sort().at(-1);$('seen').textContent=seen?`Prix neufs de base relevés le ${long(seen)}.`:'';
+ const lw=won.at(-1);$('won').textContent=lw?`Dernier palier franchi : ${lw.name}`:'';
+ $('nx').hidden=!nx;if(nx)$('nx').innerHTML=`${pic(nx)}<div>Prochain palier<b>${esc(nx.name)}</b>Encore ${eur(Math.ceil(nx.price-now))}, soit ${pl(when(nx)-M.el,'jour')} sans fumer<div class="bar"><i style="width:${now/nx.price*100}%"></i></div></div>`;
+ $('kt').innerHTML=[['','Tout'],...ks.map(k=>[k,KN[k][0]])].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===kf}">${l}</button>`).join('');
+ $('gl').innerHTML=A.filter(g=>!kf||kd(g)===kf).map(g=>{const n=when(g),p=Math.min(100,now/g.price*100),ok=n<=M.el;return`<li>${pic(g)}<div><strong>${esc(g.name)}</strong>, ${eur(g.price)}<br><span class="${ok?'won':'soft'}">${ok?'Palier franchi le '+long(add(S.start,n)):left(n)}</span></div><button type="button" data-g="${esc(g.id)}" aria-label="Retirer ${esc(g.name)}">Retirer</button><div class="bar" role="img" aria-label="${Math.floor(p)} %"><i style="width:${p}%"></i></div></li>`}).join('')||'<li>Ajoute ton premier palier ci-dessous.</li>';
+ scan()}
+function scan(){
+ const e=money(pos),c=Math.max(0,pos*S.perDay-M.sc);$('at').innerHTML=[[eur(e),pos===M.el?'aujourd’hui':'le '+long(add(S.start,pos))],[nf(c),'cigarettes évitées'],[nf(Math.floor(c/S.packSize)),'paquets évités']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ const can=goals().filter(g=>g.price<=e).at(-1),r=Math.max(0,M.run+pos-M.el),st=steps.filter(s=>s[0]<=r).at(-1);$('sl').setAttribute('aria-valuetext',long(add(S.start,pos))+', '+eur(e));
+ $('atb').textContent=(can?`De quoi m’offrir : ${can.name}. `:'')+(st?`Côté corps : ${st[3].toLowerCase()}.`:'');draw()}
+function draw(){
+ const s=$('ch'),W=s.clientWidth,H=s.clientHeight;if(!W||!M)return;const mx=+$('sl').max,top=money(mx)*1.12||1,X=n=>6+n/mx*(W-12),Y=v=>H-26-v/top*(H-50);s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const kn=plist().map(x=>gap(S.start,x.from)),cut=(a,b)=>[a,...kn.filter(k=>k>a&&k<b),b];const pt=a=>a.map(n=>X(n)+' '+Y(money(n))).join('L'),rest=cut(M.el,mx);let g='',ly=1e9;
+ goals().filter(q=>q.price<=top*.9).reverse().forEach(q=>{const y=Y(q.price),n=when(q),lab=ly===1e9||y-ly>22;if(n<=mx&&!lab)g+=`<circle cx="${X(n)}" cy="${y}" r="5" fill="var(--hot)"/>`;if(!lab)return;g+=`<path d="M6 ${y}H${n<=mx?X(n):W-6}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 5" opacity=".6"/>`+(n<=mx?`<circle cx="${X(n)}" cy="${y}" r="6" fill="var(--hot)"/>`:'');{g+=`<text x="8" y="${y-6}">${esc(q.name)}, ${eur(q.price)}</text>`;ly=y}});
+ s.innerHTML=`<path d="M${X(0)} ${H-26}L${pt([...cut(0,M.el),...cut(M.el,mx)])}L${X(mx)} ${H-26}Z" fill="var(--hot)" opacity=".22"/><path d="M${pt(rest)}" fill="none" stroke="var(--hot)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M${pt(cut(0,M.el))}" fill="none" stroke="var(--hot)" stroke-width="7" stroke-linecap="round"/>${g}<path d="M${X(pos)} ${H-26}V${Y(money(pos))}" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(pos)}" cy="${Y(money(pos))}" r="9" fill="var(--ink)"/><text x="6" y="${H-5}">${dt(S.start).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</text><text x="${W-6}" y="${H-5}" text-anchor="end">${dt(add(S.start,mx)).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}</text>`}
+const G=[['gout','Goût et odorat',2,'Les plats, le café et les odeurs retrouvent du relief.','48 heures'],['energie','Énergie',3,'Plus d’oxygène et des bronches qui se relâchent : la fatigue recule.','72 heures'],['calme','Sérénité',28,'Plus de manque à calmer toutes les demi-heures. La tension retombe.','2 à 4 semaines'],['souffle','Souffle et sport',84,'Monter, marcher, jouer debout tout un concert : l’effort coûte moins.','2 à 12 semaines'],['coeur','Cœur',365,'Le risque coronarien tombe à environ la moitié de celui d’un fumeur.','1 an'],['liberte','Liberté',0,'Plus besoin de sortir, de compter mes cigarettes ou de chercher un tabac.'],['confiance','Confiance et fierté',0,'Je tiens parole, et plus rien ne décide à ma place.'],['plaisir','Plaisirs retrouvés',0,'Un repas, une répète, une soirée : j’en profite en entier, sans interruption.']];
+function lives(){const a=M.run,q=a<84?a/84:1;$('lf').setAttribute('transform',`translate(0 ${262-q*215})`);
+ $('lt').textContent=a<84?`${pl(a,'jour')} sur 84 vers le repère des 12 semaines, où souffle et circulation se sont en général améliorés.`:'Repère des 12 semaines passé. Toux et essoufflement continuent de diminuer jusqu’à 9 mois.';
+ const f=S.felt||{};$('gg').innerHTML=G.map(([k,n,d,x,l])=>`<div><h4>${n}</h4><p>${x}</p>${d?`<small>${a>=d?'Repère atteint : '+l:`Repère : ${l}, jour ${nf(a)} sur ${nf(d)}`}</small><div class="bar"><i style="width:${Math.min(100,a/d*100)}%"></i></div>`:'<small>Un gain d’état d’esprit, disponible dès le premier jour</small>'}<button type="button" data-f="${k}" aria-pressed="${!!f[k]}">${f[k]?'Ressenti depuis le '+dt(f[k]).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'Je le ressens'}</button></div>`).join('')}
+async function saveS(x,out){try{await save('settings/main',x);S=x;out.textContent='';render();return true}catch(r){out.textContent=fail(r)}}
+$('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rg=+b.dataset.m;pos=null;future()}});
+$('sl').addEventListener('input',()=>{pos=+$('sl').value;scan()});
+$('gl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveS({...S,goals:(S.goals||[]).filter(g=>g.id!==b.dataset.g)},$('gr'))});
+$('gg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f={...(S.felt||{})},k=b.dataset.f;if(f[k])delete f[k];else f[k]=today();saveS({...S,felt:f},$('gm'))});
+$('kt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kf=b.dataset.k;future()}});
+$('un').addEventListener('click',e=>{const b=e.target.closest('button');if(b){un=+b.dataset.u;charts()}});
+const focusBar=(id,i)=>$(id).children[i]?.focus();
+$('h1').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b1=+b.dataset.i;charts();focusBar('h1',b1)}});$('h2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b2=+b.dataset.i;sim();focusBar('h2',b2)}});
+$('hi').addEventListener('input',sim);$('yr').addEventListener('input',()=>{b2=null;sim()});
+$('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveS({...S,prices:(S.prices||[]).filter(x=>x.from!==b.dataset.p)},$('pm'))});
+$('pf').addEventListener('submit',async e=>{e.preventDefault();const from=$('pd').value,price=+$('pp').value;if(from<=S.start){$('pm').textContent='Choisis une date après ton arrêt.';return}if(await saveS({...S,prices:[...(S.prices||[]).filter(x=>x.from!==from),{from,price}]},$('pm')))$('pf').reset()});
+const ro=new ResizeObserver(draw);ro.observe($('ch'));
+function fillSet(){if(S){$('s1').value=S.start;$('s2').value=S.perDay;$('s3').value=S.packPrice;$('s4').value=S.packSize}}
+function fail(e){return 'Pas enregistré. Vérifie ta connexion et réessaie.'+(e&&e.message?' ('+e.message+')':'')}
+async function save(path,data){if(!db)throw Error('base indisponible');await db.doc(path).set(data)}
+document.querySelectorAll('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=o.dataset.k,v=+b.dataset.v;draft[k]=k!=='smoked'&&draft[k]===v?undefined:v;touched=true;paintForm()}));
+['how','note'].forEach(i=>$(i).addEventListener('input',()=>touched=true));
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(draft.smoked==null){$('msg').textContent='Dis-moi d’abord si tu as fumé ou non.';return}
+ const k=cur(),x={smoked:draft.smoked>0?Math.max(1,Math.round(+$('how').value||1)):0};for(const i of['envie','souffle','humeur'])if(draft[i])x[i]=draft[i];const n=$('note').value.trim();if(n)x.note=n;
+ $('msg').textContent='Enregistrement…';try{await save('days/'+k,x);D[k]=x;touched=false;render();$('msg').textContent=x.smoked?'Merci pour ton honnêteté. Qu’est-ce qui a déclenché l’envie ? Note-le, et on repart.':'Enregistré. Encore une journée de non-fumeur heureux.'}catch(r){$('msg').textContent=fail(r)}});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.d===today()?null:b.dataset.d;$('msg').textContent='';loadForm();render();location.hash='#jour';tab();setTimeout(()=>$('qt').scrollIntoView({block:'start'}),30)});
+$('back').addEventListener('click',()=>{day=null;$('msg').textContent='';loadForm();render()});
+$('goal').addEventListener('submit',async e=>{e.preventDefault();const name=$('gn').value.trim(),price=+$('gp').value;if(!name||!(price>0))return;if(await saveS({...S,goals:[...(S.goals||[]),{id:Date.now().toString(36),name,price,kind:$('gk').value}]},$('gr')))$('goal').reset()});
+$('opt').addEventListener('click',()=>{fillSet();$('set').hidden=false;$('set').scrollIntoView()});
+$('sf').addEventListener('submit',async e=>{e.preventDefault();if($('s1').value>today()){$('sm').textContent='La date d’arrêt ne peut pas être dans le futur.';return}const x={...(S||{}),start:$('s1').value,perDay:+$('s2').value,packPrice:+$('s3').value,packSize:+$('s4').value};try{await save('settings/main',x);S=x;location.hash='#jour';show();scrollTo(0,0)}catch(r){$('sm').textContent=fail(r)}});
+function show(){$('app').hidden=false;$('nav').hidden=false;tab();if(restore){day=restore.day;draft=restore.draft;$('how').value=restore.how;$('note').value=restore.note;touched=true;restore=null;paintForm()}else if(!touched)loadForm();render()}
+// Hors de Claude (GitHub Pages) : chiffres de base dans config.json, réponses gardées dans ce navigateur
+async function local(){let c;try{c=await(await fetch('config.json',{cache:'no-store'})).json()}catch(e){return null}
+ $('priv').textContent='Sur cette page publique, tes réponses du jour restent dans ce navigateur : elles ne sont ni envoyées, ni visibles par les autres visiteurs, ni synchronisées entre tes appareils.';
+ const K='nfh:',get=k=>{try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}};
+ const days=()=>({...c.days,...get('days')}),cfg=()=>{const s={...c.settings,...get('settings')};const cut=get('seen')||[];s.prices=[...(s.prices||[]),...(c.settings.prices||[]).filter(x=>!cut.includes(x.from)&&!(s.prices||[]).some(y=>y.from===x.from))];return s};
+ return{collection:()=>({onSnapshot:f=>{const d=days();f({docs:Object.keys(d).map(id=>({id,data:()=>d[id]}))})}}),
+ doc:p=>({set:async v=>{if(p==='settings/main'){localStorage.setItem(K+'settings',JSON.stringify(v));localStorage.setItem(K+'seen',JSON.stringify((c.settings.prices||[]).map(x=>x.from)))}else localStorage.setItem(K+'days',JSON.stringify({...get('days'),[p.split('/')[1]]:v}))},onSnapshot:f=>f({exists:true,metadata:{},data:cfg})})}}
+async function start(st){
+ if(st&&st.touched)restore=st;
+ const tm=setTimeout(()=>{if(!S)$('nl').textContent='Les données tardent à arriver. Vérifie ta connexion et que tu es connecté à Claude.'},10000);
+ db=window.claude?await claude.use('db'):await local();
+ if(!db){clearTimeout(tm);$('nl').textContent='Connecte-toi à Claude pour retrouver ton suivi.';return}
+ const err=()=>{clearTimeout(tm);if(!S)$('nl').textContent='Ce suivi est privé ou momentanément inaccessible.'};
+ db.collection('days').onSnapshot(s=>{D={};s.docs.forEach(d=>D[d.id]=d.data());if(S){if(!touched)loadForm();render()}},err);
+ db.doc('settings/main').onSnapshot(s=>{if(s.exists){clearTimeout(tm);const first=!S;S=s.data();first?show():render()}else if(!(s.metadata&&s.metadata.fromCache)){clearTimeout(tm);$('nl').textContent='Prêt à commencer ?';$('stage').textContent='Renseigne tes chiffres juste en dessous.';$('set').hidden=false}},err);
+}
+const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({touched,day,draft,how:$('how').value,note:$('note').value}));
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+setInterval(()=>{if(S&&today()!==shown)render()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+}</script></body></html>

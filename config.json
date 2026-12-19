@@ -1,0 +1,106 @@
+{
+  "settings": {
+    "start": "2026-12-11",
+    "perDay": 30,
+    "packPrice": 13.5,
+    "packSize": 20,
+    "prices": [
+      {
+        "from": "2027-01-01",
+        "price": 14
+      }
+    ],
+    "goals": [
+      {
+        "id": "airpods5",
+        "name": "AirPods 5",
+        "price": 149,
+        "kind": "tv",
+        "pic": "son",
+        "seen": "2026-12-19"
+      },
+      {
+        "id": "mbneo",
+        "name": "MacBook Neo",
+        "price": 799,
+        "kind": "ordi",
+        "seen": "2026-12-19"
+      },
+      {
+        "id": "mbair",
+        "name": "MacBook Air 13 pouces",
+        "price": 1399,
+        "kind": "ordi",
+        "seen": "2026-12-19"
+      },
+      {
+        "id": "lgc6",
+        "name": "TV OLED LG C6 55 pouces",
+        "price": 1399,
+        "kind": "tv",
+        "seen": "2026-12-19"
+      },
+      {
+        "id": "ip18pro",
+        "name": "iPhone 18 Pro",
+        "price": 1479,
+        "kind": "tel",
+        "seen": "2026-12-19"
+      },
+      {
+        "id": "ipduo",
+        "name": "iPhone Duo",
+        "price": 2339,
+        "kind": "tel",
+        "seen": "2026-12-19"
+      },
+      {
+        "id": "ami",
+        "name": "Citroën Ami",
+        "price": 8490,
+        "kind": "auto",
+        "seen": "2026-12-19"
+      },
+      {
+        "id": "r5",
+        "name": "Renault 5 E-Tech",
+        "price": 24990,
+        "kind": "auto",
+        "seen": "2026-12-19"
+      },
+      {
+        "id": "r4",
+        "name": "Renault 4 E-Tech",
+        "price": 29990,
+        "kind": "auto",
+        "seen": "2026-12-19"
+      }
+    ]
+  },
+  "days": {
+    "2026-12-11": {
+      "smoked": 0
+    },
+    "2026-12-12": {
+      "smoked": 0
+    },
+    "2026-12-13": {
+      "smoked": 0
+    },
+    "2026-12-14": {
+      "smoked": 0
+    },
+    "2026-12-15": {
+      "smoked": 0
+    },
+    "2026-12-16": {
+      "smoked": 0
+    },
+    "2026-12-17": {
+      "smoked": 0
+    },
+    "2026-12-18": {
+      "smoked": 0
+    }
+  }
+}
