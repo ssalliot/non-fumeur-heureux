@@ -83,7 +83,7 @@ h3{font-size:24px;margin:40px 0 4px}
 @media(min-width:1500px){.in{max-width:1320px}#hero .in{max-width:1500px}#hero{min-height:860px}}
 @media(min-width:2000px){body{zoom:1.25}}
 #ch text{paint-order:stroke;stroke:var(--field);stroke-width:5px;stroke-linejoin:round}
-#gl svg rect[fill="#17120f"],#nx svg rect[fill="#17120f"]{stroke:#a8977c}#nx b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}#rng b,#at b{font-family:Anton,Impact,sans-serif;font-weight:400}#nav{--bg:#17120f;--soft:#d8ccba;--hot:#f2c14e;border-color:#17120f!important}#won{display:inline-block;margin:6px 0 0;padding:8px 14px;border-radius:0;background:#17120f;color:#fff;font-weight:600}#won:empty{display:none}
+#gl svg rect[fill="#17120f"],#nx svg rect[fill="#17120f"]{stroke:#a8977c}#nx b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}#rng b,#at b{font-family:Anton,Impact,sans-serif;font-weight:400}#nav{--bg:#17120f;--soft:#d8ccba;--hot:#f2c14e;border-color:#17120f!important}.ro #f .go,.ro #goal,.ro #gl button,.ro #pf,.ro #pl button,.ro #opt,.ro #gg button[aria-pressed=false]{display:none}.ro #gg button{pointer-events:none}.ro #f :disabled{opacity:1;color:inherit;cursor:default}.ro #f button[aria-pressed=true]{color:light-dark(#fff4e0,#17120f)}#won{display:inline-block;margin:6px 0 0;padding:8px 14px;border-radius:0;background:#17120f;color:#fff;font-weight:600}#won:empty{display:none}
 </style>
 <section class="band alt"><div class="in"><h2>La tournée des économies</h2><p id="rate"></p><div id="rng"></div>
 <svg id="ch" role="img" aria-label="Courbe de mes économies dans le temps, avec mes objectifs d’achat"></svg>
@@ -183,7 +183,7 @@ function render(){
  const p=Math.min(1,Math.log(1+run)/Math.log(366));$('sun').setAttribute('opacity',.35+p*.65);
  $('eur').textContent=eur(sv,Math.abs(sv-Math.round(sv))>.004?2:0);$('cig').textContent=nf(av);$('paq').textContent=un1(av/S.packSize);
  const T=tips[((gap('2026-01-01',t)%tips.length)+tips.length)%tips.length];$('th').textContent=T[0];$('tb').textContent=T[1].replace(/ ([:;!?])/g,'\u00a0$1');
- $('qt').textContent=day&&day!==t?'Le '+long(day):'Et aujourd’hui ?';$('back').hidden=!day||day===t;$('qs').textContent=D[cur()]?'Déjà enregistré. Tu peux encore modifier.':'Réponds honnêtement, ça prend vingt secondes.';
+ $('qt').textContent=day&&day!==t?'Le '+long(day):'Et aujourd’hui ?';$('back').hidden=!day||day===t;$('qs').textContent=RO?(D[cur()]?'Réponse enregistrée.':'Pas encore de réponse pour ce jour.'):D[cur()]?'Déjà enregistré. Tu peux encore modifier.':'Réponds honnêtement, ça prend vingt secondes.';
  $('rate').textContent=`Chaque jour sans fumer, c’est ${nf(S.perDay)} cigarettes en moins et ${eur(perE,2)} gardés, au prix actuel du paquet.`+(()=>{const n=(S.prices||[]).filter(x=>x.from>t).sort((a,b)=>a.from<b.from?-1:1)[0];return n?` À partir du ${long(n.from)}, le paquet passe à ${eur(n.price,2)} : ce sera ${eur(S.perDay*n.price/S.packSize,2)} par jour.`:''})();
  M={sc,el,run,t,slips,cost:slipCost(t)};future();lives();charts();
  const next=steps.findIndex(s=>run<s[0]);
@@ -288,13 +288,13 @@ $('goal').addEventListener('submit',async e=>{e.preventDefault();const name=$('g
 $('opt').addEventListener('click',()=>{fillSet();$('set').hidden=false;$('set').scrollIntoView()});
 $('sf').addEventListener('submit',async e=>{e.preventDefault();if($('s1').value>today()){$('sm').textContent='La date d’arrêt ne peut pas être dans le futur.';return}const x={...(S||{}),start:$('s1').value,perDay:+$('s2').value,packPrice:+$('s3').value,packSize:+$('s4').value};try{await save('settings/main',x);S=x;location.hash='#jour';show();scrollTo(0,0)}catch(r){$('sm').textContent=fail(r)}});
 function show(){$('app').hidden=false;$('nav').hidden=false;tab();if(restore){day=restore.day;draft=restore.draft;$('how').value=restore.how;$('note').value=restore.note;touched=true;restore=null;paintForm()}else if(!touched)loadForm();render()}
-// Hors de Claude (GitHub Pages) : chiffres de base dans config.json, réponses gardées dans ce navigateur
-async function local(){let c;try{c=await(await fetch('config.json',{cache:'no-store'})).json()}catch(e){return null}
- $('priv').textContent='Sur cette page publique, tes réponses du jour restent dans ce navigateur : elles ne sont ni envoyées, ni visibles par les autres visiteurs, ni synchronisées entre tes appareils.';
- const K='nfh:',get=k=>{try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}};
- const days=()=>({...c.days,...get('days')}),cfg=()=>{const s={...c.settings,...get('settings')};const cut=get('seen')||[];s.prices=[...(s.prices||[]),...(c.settings.prices||[]).filter(x=>!cut.includes(x.from)&&!(s.prices||[]).some(y=>y.from===x.from))];return s};
- return{collection:()=>({onSnapshot:f=>{const d=days();f({docs:Object.keys(d).map(id=>({id,data:()=>d[id]}))})}}),
- doc:p=>({set:async v=>{if(p==='settings/main'){localStorage.setItem(K+'settings',JSON.stringify(v));localStorage.setItem(K+'seen',JSON.stringify((c.settings.prices||[]).map(x=>x.from)))}else localStorage.setItem(K+'days',JSON.stringify({...get('days'),[p.split('/')[1]]:v}))},onSnapshot:f=>f({exists:true,metadata:{},data:cfg})})}}
+// Hors de Claude (GitHub Pages) : copie en lecture seule du suivi privé, lue dans config.json
+let RO=false;
+async function local(){let c;try{const q=await fetch('config.json',{cache:'no-store'});if(!q.ok)return null;c=await q.json()}catch(e){return null}
+ RO=true;document.body.classList.add('ro');document.querySelectorAll('#f button,#f input,#f textarea').forEach(e=>e.disabled=true);
+ const u=c.updated?new Date(c.updated).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+ $('priv').textContent='Cette page publique est une copie en lecture seule de mon suivi'+(u?', mise à jour le '+u:'')+'.';
+ return{collection:()=>({onSnapshot:f=>f({docs:Object.keys(c.days).map(id=>({id,data:()=>c.days[id]}))})}),doc:()=>({set:async()=>{throw Error('lecture seule')},onSnapshot:f=>f({exists:true,metadata:{},data:()=>c.settings})})}}
 async function start(st){
  if(st&&st.touched)restore=st;
  const tm=setTimeout(()=>{if(!S)$('nl').textContent='Les données tardent à arriver. Vérifie ta connexion et que tu es connecté à Claude.'},10000);
