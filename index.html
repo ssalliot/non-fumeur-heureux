@@ -62,7 +62,7 @@ body{padding-bottom:78px}html{scroll-padding-top:16px}
 <div class="row"><label for="note">Un mot sur la journée (facultatif)</label><textarea id="note" rows="2" maxlength="600"></textarea></div>
 <button class="go">Enregistrer ma journée</button> <button type="button" id="back" hidden>Revenir à aujourd’hui</button>
 <p id="msg" role="status" style="margin-top:12px"></p></form>
-<aside id="tip"><p id="th"></p><p id="tb"></p><small>Pensée du jour, reformulée d’après les grandes idées de la méthode Allen Carr. Application personnelle, sans lien avec sa marque.</small></aside></div></div></section>
+<aside id="tip"><p id="th"></p><p id="tb"></p><small>Pensée du jour, reformulée d’après les grandes idées de la méthode Allen Carr. Application personnelle, sans lien avec sa marque.</small><button type="button" class="go" data-memo style="margin-top:16px;width:100%">Relire l’essentiel</button></aside></div></div></section>
 
 </div><div data-t="gains"><style>
 .alt{background:var(--field)}
@@ -154,8 +154,21 @@ h3{font-size:24px;margin:40px 0 4px}
 </style>
 <section class="band alt"><div class="in" id="jr"><div><h2>Mon journal</h2><p>Touche un jour pour le remplir ou le corriger. Case pleine : pas fumé. Case rouge : craqué.</p><div id="cal"></div><p id="miss"></p></div>
 <div><h2>Mes 14 derniers jours</h2><div id="trend"></div></div></div><div class="in"><h2 style="margin-top:44px">Mon historique</h2><p>Les paliers franchis, les étapes du corps, les prix, les craquages et tes mots, jour après jour.</p><ul id="hy"></ul><button type="button" id="hb"></button></div></section>
-<section class="band"><div class="in"><h2>Un moment difficile ?</h2><p>Une envie passe, que tu fumes ou non. Change de pièce, respire lentement, joue un morceau, et laisse-la retomber. Si c’est dur, les tabacologues de Tabac info service répondent au <a href="tel:3989">39 89</a>, et les substituts nicotiniques sont une aide reconnue, même si la méthode Allen Carr s’en passe.</p><p class="soft" id="priv">Tes réponses sont enregistrées à part de la page et réservées au propriétaire de l’application.</p><button id="opt">Modifier mes réglages</button></div></section></div>
+<section class="band"><div class="in"><h2>Un moment difficile ?</h2><p>Une envie passe, que tu fumes ou non. Change de pièce, respire lentement, joue un morceau, et laisse-la retomber. Si c’est dur, les tabacologues de Tabac info service répondent au <a href="tel:3989">39 89</a>, et les substituts nicotiniques sont une aide reconnue, même si la méthode Allen Carr s’en passe.</p><p class="soft" id="priv">Tes réponses sont enregistrées à part de la page et réservées au propriétaire de l’application.</p><button type="button" class="go" data-memo>Relire l’essentiel</button> <button id="opt">Modifier mes réglages</button></div></section></div>
 </main>
+<style>
+#memo{width:min(760px,calc(100vw - 24px));max-height:88vh;padding:0;border:3px solid var(--line);background:var(--bg);color:var(--ink)}#memo::backdrop{background:#000b}
+#memo header{position:sticky;top:0;background:#d3202a;color:#fff4e0;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 20px}#memo h2{margin:0}#memo header button{background:#17120f;color:#fff4e0;border-color:#17120f;flex:none}
+#memo dl{margin:0;padding:6px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 32px}#memo dl div{padding:16px 0;border-bottom:2.5px solid var(--line)}#memo dt{font:400 23px/1.2 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--hot)}#memo dd{margin:6px 0 0}#memo>p{padding:16px 20px;margin:0}
+</style>
+<dialog id="memo" aria-labelledby="mt"><header><h2 id="mt">L’essentiel</h2><button type="button" id="mx">Fermer</button></header><dl>
+<div><dt>Une envie arrive</dt><dd>C’est le reste d’une vieille habitude, pas un besoin. Je souris, je la laisse passer, et je pense à ce que j’ai gagné.</dd></div>
+<div><dt>On m’en propose une</dt><dd>Accepter une cigarette, c’est rouvrir la porte à trente par jour. Je dis non, tranquillement.</dd></div>
+<div><dt>J’y pense souvent</dt><dd>Inutile de lutter contre une pensée. Je change juste la phrase : «&nbsp;je n’ai pas le droit&nbsp;» devient «&nbsp;je n’en ai plus besoin&nbsp;».</dd></div>
+<div><dt>Sale journée</dt><dd>Les non-fumeurs en ont aussi. Une cigarette ne l’aurait pas réparée, et demain je serai fier d’être resté libre.</dd></div>
+<div><dt>Apéro, répète, concert</dt><dd>Je garde ma vie, mes sorties et mes amis fumeurs. Je n’ai rien à leur envier, et pas de leçon à leur faire.</dd></div>
+<div><dt>Je doute</dt><dd>J’ai arrêté pour moi, et je n’ai rien perdu. La décision est prise : il ne reste qu’à en profiter.</dd></div>
+</dl><p class="soft"><small>Idées d’Allen Carr, reformulées. Pour le texte d’origine, relis les chapitres 20 et 21 de ton livre, à partir de la page 273.</small></p></dialog>
 <style>#set form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-items:end}</style>
 <section id="set" class="band alt" hidden><div class="in"><h2>Mes réglages</h2><p>Ces chiffres servent à tous les calculs.</p><form id="sf">
 <div><label for="s1">Date d’arrêt</label><input id="s1" type="date" required></div><div><label for="s2">Cigarettes par jour, avant</label><input id="s2" type="number" min="1" max="200" required></div><div><label for="s3">Prix du paquet le jour de l’arrêt</label><input id="s3" type="number" min="0.1" step="0.01" required></div><div><label for="s4">Cigarettes par paquet</label><input id="s4" type="number" min="1" max="100" required></div><button class="go">Enregistrer</button></form><p id="sm" role="status" style="margin-top:12px"></p></div></section>
@@ -267,6 +280,7 @@ $('sl').addEventListener('input',()=>{pos=+$('sl').value;scan()});
 $('gl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveS({...S,goals:(S.goals||[]).filter(g=>g.id!==b.dataset.g)},$('gr'))});
 $('gg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f={...(S.felt||{})},k=b.dataset.f;if(f[k])delete f[k];else f[k]=today();saveS({...S,felt:f},$('gm'))});
 $('kt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kf=b.dataset.k;future()}});
+document.querySelectorAll('[data-memo]').forEach(b=>b.addEventListener('click',()=>$('memo').showModal()));$('mx').addEventListener('click',()=>$('memo').close());$('memo').addEventListener('click',e=>{if(e.target===$('memo'))$('memo').close()});
 $('un').addEventListener('click',e=>{const b=e.target.closest('button');if(b){un=+b.dataset.u;charts()}});
 const focusBar=(id,i)=>$(id).children[i]?.focus();
 $('h1').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b1=+b.dataset.i;charts();focusBar('h1',b1)}});$('h2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b2=+b.dataset.i;sim();focusBar('h2',b2)}});
