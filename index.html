@@ -224,6 +224,15 @@ PIC.son='<path d="M24 50V40a31 31 0 0 1 62 0V50" fill="none" stroke="#a8977c" st
 const pic=g=>`<svg viewBox="0 0 110 80" aria-hidden="true">${PIC[g.pic==='son'?'son':kd(g)]}</svg>`;let kf='',all=false;
 function tab(){const k=['gains','corps'].includes(location.hash.slice(1))?location.hash.slice(1):'jour';document.querySelectorAll('[data-t]').forEach(x=>x.hidden=x.dataset.t!==k);$('hero').hidden=!!S&&k!=='jour';document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(S)$('set').hidden=true}
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
+// Glisser à gauche ou à droite pour changer d'onglet
+{const O=['jour','gains','corps'];let x0=null,y0=0,t0=0;
+ const skip=e=>e.closest('input,textarea,select,dialog,.scroll');
+ addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length>1||!S||$('nav').hidden||t.clientX<24||t.clientX>innerWidth-24||skip(e.target)){x0=null;return}x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+ addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy)||Date.now()-t0>800||getSelection().toString())return;
+  const k=['gains','corps'].includes(location.hash.slice(1))?location.hash.slice(1):'jour',i=O.indexOf(k)+(dx<0?1:-1);
+  if(i<0||i>=O.length)return;const d=dx<0?1:-1;location.hash='#'+O[i];
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('app').animate([{transform:`translateX(${d*40}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:220,easing:'ease-out'})},{passive:true});}
 let M=null,rg=6,pos=null,un=0,b1=null,b2=null;
 const plist=()=>[{from:S.start,price:S.packPrice},...(S.prices||[]).filter(x=>x.from>S.start).sort((a,b)=>a.from<b.from?-1:1)],priceAt=d=>plist().filter(x=>x.from<=d).at(-1)?.price??S.packPrice;
 function gross(n){const L=plist();let s=0;L.forEach((x,i)=>{const a=gap(S.start,x.from),b=i+1<L.length?gap(S.start,L[i+1].from):1e9;s+=Math.max(0,Math.min(n,b)-a)*x.price});return s*S.perDay/S.packSize}
