@@ -252,15 +252,22 @@ PIC.son='<path d="M24 50V40a31 31 0 0 1 62 0V50" fill="none" stroke="#a8977c" st
 const pic=g=>`<svg viewBox="0 0 110 80" aria-hidden="true">${PIC[g.pic==='son'?'son':kd(g)]}</svg>`;let kf='',all=false;
 function tab(){const k=['gains','corps'].includes(location.hash.slice(1))?location.hash.slice(1):'jour';document.querySelectorAll('[data-t]').forEach(x=>x.hidden=x.dataset.t!==k);$('hero').hidden=!!S&&k!=='jour';document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(S)$('set').hidden=true}
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
-// Glisser à gauche ou à droite pour changer d'onglet
-{const O=['jour','gains','corps'];let x0=null,y0=0,t0=0;
- const skip=e=>e.closest('input,textarea,select,dialog,.scroll');
- addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length>1||!S||$('nav').hidden||t.clientX<24||t.clientX>innerWidth-24||skip(e.target)){x0=null;return}x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
- addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-  if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy)||Date.now()-t0>800||getSelection().toString())return;
-  const k=['gains','corps'].includes(location.hash.slice(1))?location.hash.slice(1):'jour',i=O.indexOf(k)+(dx<0?1:-1);
-  if(i<0||i>=O.length)return;const d=dx<0?1:-1;location.hash='#'+O[i];
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('app').animate([{transform:`translateX(${d*40}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:220,easing:'ease-out'})},{passive:true});}
+// Glisser d’un onglet à l’autre, comme sur Metal Radar : la page suit le doigt, puis file
+{const O=['jour','gains','corps'],still=matchMedia('(prefers-reduced-motion: reduce)');let T=null,busy=false,raf=0;
+ const els=()=>[$('hero'),$('app')],at=()=>{const h=location.hash.slice(1);return Math.max(0,O.indexOf(h))},next=d=>O[at()+d];
+ const move=x=>els().forEach(e=>e.style.transform=x?`translate3d(${x}px,0,0)`:'');
+ const anim=(from,to,ms)=>Promise.all(els().map(e=>e.animate([{transform:`translate3d(${from}px,0,0)`},{transform:`translate3d(${to}px,0,0)`}],{duration:ms,easing:'ease-out'}).finished.catch(()=>{})));
+ const reset=()=>{cancelAnimationFrame(raf);if(T&&T.h)move(0);T=null};
+ const slide=async(d,x)=>{const k=next(d),go=()=>{location.hash='#'+k;tab();scrollTo(0,0)};if(still.matches){move(0);go();return}busy=true;const w=innerWidth;
+  try{move(-d*w*.6);await anim(x,-d*w*.6,110);go();move(0);await anim(d*w*.5,0,170)}finally{move(0);busy=false}};
+ addEventListener('touchstart',e=>{reset();const t=e.touches[0];if(busy||e.touches.length!==1||!S||$('nav').hidden||t.clientX<24||t.clientX>innerWidth-24||e.target.closest('input,textarea,select,dialog,#nav,#set')||(window.visualViewport&&visualViewport.scale>1.05))return;
+  T={x:t.clientX,y:t.clientY,dx:0,h:false,t:Date.now()}},{passive:true});
+ addEventListener('touchmove',e=>{if(!T)return;if(e.touches.length!==1){reset();return}const t=e.touches[0],dx=t.clientX-T.x,dy=t.clientY-T.y;
+  if(!T.h){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dx)<Math.abs(dy)*1.4){T=null;return}T.h=true}
+  if(e.cancelable)e.preventDefault();T.dx=dx;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>move(next(dx<0?1:-1)?dx:dx/4))},{passive:false});
+ addEventListener('touchend',()=>{cancelAnimationFrame(raf);if(!T||!T.h){T=null;return}const{dx,t}=T,d=dx<0?1:-1,ok=next(d),go=ok&&(Math.abs(dx)>Math.min(90,innerWidth*.22)||(Math.abs(dx)>30&&Date.now()-t<300));T=null;
+  if(go)slide(d,dx);else{move(0);if(!still.matches)anim(ok?dx:dx/4,0,150)}},{passive:true});
+ addEventListener('touchcancel',reset,{passive:true});}
 let M=null,rg=6,pos=null,un=0,b1=null,b2=null;
 const plist=()=>[{from:S.start,price:S.packPrice},...(S.prices||[]).filter(x=>x.from>S.start).sort((a,b)=>a.from<b.from?-1:1)],priceAt=d=>plist().filter(x=>x.from<=d).at(-1)?.price??S.packPrice;
 function gross(n){const L=plist();let s=0;L.forEach((x,i)=>{const a=gap(S.start,x.from),b=i+1<L.length?gap(S.start,L[i+1].from):1e9;s+=Math.max(0,Math.min(n,b)-a)*x.price});return s*S.perDay/S.packSize}
